@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Directors-on-call Acceptance</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: row;
+            gap: 2rem;
+            align-items: flex-start;
+            padding: 2rem;
+            height: 100vh;
+            margin: 0;
+            background-color: #f0f0f0;
+        }
+        .rotation-table {
+            flex: 1;
+            background: white;
+            padding: 1rem;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            overflow-x: auto;
+        }
+        .dco-container {
+            flex: 1;
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 400px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+        th, td {
+            padding: 0.5rem;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+        th {
+            background-color: #f8f9fa;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 1rem;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 1rem;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <div class="rotation-table">
+        <h2>Director Rotation Schedule 2026</h2>
+        <table id="rotationTable">
+            <thead>
+                <tr>
+                    <th>Week</th>
+                    <th>Start Date</th>
+                    <th>End Date</th>
+                    <th>Director</th>
+                    <th>Holiday?</th>
+                    <th>Holiday Name</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+    <div class="dco-container">
+        <h2>Directors-on-call Acceptance</h2>
+        <p id="message">By accepting, you acknowledge your availability for emergency director duties.</p>
+        <button id="acceptBtn">Accept DCO Responsibility</button>
+    </div>
+
+    <script>
+        const ROTATION_START = '2026-01-01T08:00:00';
+        
+        function getRotationWeeks() {
+            const weeks = [];
+            let currentStart = new Date(ROTATION_START);
+            
+            for(let weekNum = 1; weekNum <= 52; weekNum++) {
+                const endDate = new Date(currentStart);
+                endDate.setDate(endDate.getDate() + 7);
+                endDate.setHours(7, 59, 0, 0);
+                
+                weeks.push({
+                    week: weekNum,
+                    start: new Date(currentStart),
+                    end: new Date(endDate),
+                });
+                
+                currentStart = new Date(endDate);
+                currentStart.setHours(8, 0, 0, 0);
+            }
+            return weeks;
+        }
+
+        function getHolidaysDuringRotation(startDate, endDate) {
+            return $.ajax({
+                url: '../backend/holidays5.json',
+                dataType: 'json'
+            }).then(holidays => {
+                return holidays.filter(holiday => {
+                    const holidayStart = new Date(holiday.start);
+                    const holidayEnd = new Date(holiday.end);
+                    return (holidayStart <= endDate) && (holidayEnd >= startDate);
+                });
+            });
+        }
+
+        async function populateRotationTable() {
+            const [directors, holidaysData] = await Promise.all([
+                $.ajax({
+                    url: '../backend/directors.json',
+                    dataType: 'json'
+                }),
+                $.ajax({
+                    url: '../backend/holidays5.json',
+                    dataType: 'json'
+                })
+            ]);
+
+            const weeks = getRotationWeeks();
+            const tbody = $('#rotationTable tbody');
+            
+            for(const week of weeks) {
+                const holidays = holidaysData.filter(holiday => {
+                    const holidayStart = new Date(holiday.start);
+                    const holidayEnd = new Date(holiday.end);
+                    return (holidayStart <= week.end) && (holidayEnd >= week.start);
+                });
+                
+                const row = $('<tr>');
+                row.append($('<td>').text(week.week));
+                row.append($('<td>').text(week.start.toISOString().split('T')[0]));
+                row.append($('<td>').text(week.end.toISOString().split('T')[0]));
+                const directorIndex = (week.week - 1) % directors.length;
+                row.append($('<td>').text(directors[directorIndex].name));
+                row.append($('<td>').text(holidays.length > 0 ? 'Yes' : 'No'));
+                row.append($('<td>').text(holidays.map(h => h.name).join(', ') || '-'));
+                
+                tbody.append(row);
+            }
+        }
+
+        $(document).ready(function() {
+            populateRotationTable();
+            
+            
+        });
+    </script>
+</body>
+</html>

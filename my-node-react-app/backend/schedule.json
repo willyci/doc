@@ -1,0 +1,1254 @@
+[
+  {
+    "range": "6/19/2025 8am - 6/26/2025 8am",
+    "start": "2025-06-19T04:00:00.000Z",
+    "end": "2025-06-26T04:00:00.000Z",
+    "user": {
+      "name": "Alice Johnson",
+      "email": "alice.johnson@example.com",
+      "phone": "+1-555-100-0001",
+      "pager": "19991"
+    },
+    "holiday": "",
+    "note": "is this running"
+  },
+  {
+    "range": "6/26/2025 8am - 7/3/2025 8am",
+    "start": "2025-06-26T04:00:00.000Z",
+    "end": "2025-07-03T04:00:00.000Z",
+    "user": {
+      "name": "Carol Lee",
+      "email": "carol.lee@example.com",
+      "phone": "+1-555-100-0003",
+      "pager": "10003"
+    },
+    "holiday": ""
+  },
+  {
+    "range": "7/3/2025 8am - 7/10/2025 8am",
+    "start": "2025-07-03T04:00:00.000Z",
+    "end": "2025-07-10T04:00:00.000Z",
+    "user": {
+      "name": "Bob Smith",
+      "email": "bob.smith@example.com",
+      "phone": "+1-555-100-0002",
+      "pager": "10002"
+    },
+    "holiday": "Friday, Independence Day"
+  },
+  {
+    "range": "7/10/2025 8am - 7/17/2025 8am",
+    "start": "2025-07-10T04:00:00.000Z",
+    "end": "2025-07-17T04:00:00.000Z",
+    "user": {
+      "name": "David Kim",
+      "email": "david.kim@example.com",
+      "phone": "+1-555-100-0004",
+      "pager": "10004"
+    },
+    "holiday": ""
+  },
+  {
+    "range": "7/17/2025 8am - 7/24/2025 8am",
+    "start": "2025-07-17T04:00:00.000Z",
+    "end": "2025-07-24T04:00:00.000Z",
+    "user": {
+      "name": "Grace Miller",
+      "email": "grace.miller@example.com",
+      "phone": "+1-555-100-0007",
+      "pager": "10007"
+    },
+    "holiday": "",
+    "note": "switch with Leo"
+  },
+  {
+    "range": "7/24/2025 8am - 7/31/2025 8am",
+    "start": "2025-07-24T04:00:00.000Z",
+    "end": "2025-07-31T04:00:00.000Z",
+    "user": {
+      "name": "Eva Brown",
+      "email": "eva.brown@example.com",
+      "phone": "+1-555-100-0005",
+      "pager": "10005"
+    },
+    "holiday": "",
+    "note": ""
+  },
+  {
+    "range": "7/31/2025 8am - 8/7/2025 8am",
+    "start": "2025-07-31T04:00:00.000Z",
+    "end": "2025-08-07T04:00:00.000Z",
+    "user": {
+      "name": "Leo Hall",
+      "email": "leo.hall@example.com",
+      "phone": "+1-555-100-0012",
+      "pager": "10012"
+    },
+    "holiday": ""
+  },
+  {
+    "range": "8/7/2025 8am - 8/14/2025 8am",
+    "start": "2025-08-07T04:00:00.000Z",
+    "end": "2025-08-14T04:00:00.000Z",
+    "user": {
+      "name": "Henry Wilson",
+      "email": "henry.wilson@example.com",
+      "phone": "+1-555-100-0008",
+      "pager": "10008"
+    },
+    "holiday": ""
+  },
+  {
+    "range": "8/14/2025 8am - 8/21/2025 8am",
+    "start": "2025-08-14T04:00:00.000Z",
+    "end": "2025-08-21T04:00:00.000Z",
+    "user": {
+      "name": "Ivy Clark",
+      "email": "ivy.clark@example.com",
+      "phone": "+1-555-100-0009",
+      "pager": "10009"
+    },
+    "holiday": ""
+  },
+  {
+    "range": "8/21/2025 8am - 8/28/2025 8am",
+    "start": "2025-08-21T04:00:00.000Z",
+    "end": "2025-08-28T04:00:00.000Z",
+    "user": {
+      "name": "Jack Lewis",
+      "email": "jack.lewis@example.com",
+      "phone": "+1-555-100-0010",
+      "pager": "10010"
+    },
+    "holiday": ""
+  },
+  {
+    "range": "8/28/2025 8am - 9/4/2025 8am",
+    "start": "2025-08-28T04:00:00.000Z",
+    "end": "2025-09-04T04:00:00.000Z",
+    "user": {
+      "name": "Karen Young",
+      "email": "karen.young@example.com",
+      "phone": "+1-555-100-0011",
+      "pager": "10011"
+    },
+    "holiday": "Monday, Labor Day",
+    "note": "I don't want to working on Monday"
+  },
+  {
+    "range": "9/4/2025 8am - 9/11/2025 8am",
+    "start": "2025-09-04T04:00:00.000Z",
+    "end": "2025-09-11T04:00:00.000Z",
+    "user": {
+      "name": "Frank Green",
+      "email": "frank.green@example.com",
+      "phone": "+1-555-100-0006",
+      "pager": "10006"
+    },
+    "holiday": ""
+  },
+  {
+    "range": "9/11/2025 8am - 9/18/2025 8am",
+    "start": "2025-09-11T04:00:00.000Z",
+    "end": "2025-09-18T04:00:00.000Z",
+    "user": {
+      "name": "Mona Allen",
+      "email": "mona.allen@example.com",
+      "phone": "+1-555-100-0013",
+      "pager": "10013"
+    },
+    "holiday": ""
+  },
+  {
+    "range": "9/18/2025 8am - 9/25/2025 8am",
+    "start": "2025-09-18T04:00:00.000Z",
+    "end": "2025-09-25T04:00:00.000Z",
+    "user": {
+      "name": "Nina Scott",
+      "email": "nina.scott@example.com",
+      "phone": "+1-555-100-0014",
+      "pager": "10014"
+    },
+    "holiday": ""
+  },
+  {
+    "range": "9/25/2025 8am - 10/2/2025 8am",
+    "start": "2025-09-25T04:00:00.000Z",
+    "end": "2025-10-02T04:00:00.000Z",
+    "user": {
+      "name": "Oscar King",
+      "email": "oscar.king@example.com",
+      "phone": "+1-555-100-0015",
+      "pager": "10015"
+    },
+    "holiday": ""
+  },
+  {
+    "range": "10/2/2025 8am - 10/9/2025 8am",
+    "start": "2025-10-02T04:00:00.000Z",
+    "end": "2025-10-09T04:00:00.000Z",
+    "user": {
+      "name": "Paula Wright",
+      "email": "paula.wright@example.com",
+      "phone": "+1-555-100-0016",
+      "pager": "10016"
+    },
+    "holiday": ""
+  },
+  {
+    "range": "10/9/2025 8am - 10/16/2025 8am",
+    "start": "2025-10-09T04:00:00.000Z",
+    "end": "2025-10-16T04:00:00.000Z",
+    "user": {
+      "name": "Quinn Baker",
+      "email": "quinn.baker@example.com",
+      "phone": "+1-555-100-0017",
+      "pager": "10017"
+    },
+    "holiday": ""
+  },
+  {
+    "range": "10/16/2025 8am - 10/23/2025 8am",
+    "start": "2025-10-16T04:00:00.000Z",
+    "end": "2025-10-23T04:00:00.000Z",
+    "user": {
+      "name": "Ryan Adams",
+      "email": "ryan.adams@example.com",
+      "phone": "+1-555-100-0018",
+      "pager": "10018"
+    },
+    "holiday": ""
+  },
+  {
+    "range": "10/23/2025 8am - 10/30/2025 8am",
+    "start": "2025-10-23T04:00:00.000Z",
+    "end": "2025-10-30T04:00:00.000Z",
+    "user": {
+      "name": "Sara Nelson",
+      "email": "sara.nelson@example.com",
+      "phone": "+1-555-100-0019",
+      "pager": "10019"
+    },
+    "holiday": ""
+  },
+  {
+    "range": "10/30/2025 8am - 11/6/2025 8am",
+    "start": "2025-10-30T04:00:00.000Z",
+    "end": "2025-11-06T05:00:00.000Z",
+    "user": {
+      "name": "Tom Perez",
+      "email": "tom.perez@example.com",
+      "phone": "+1-555-100-0020",
+      "pager": "10020"
+    },
+    "holiday": ""
+  },
+  {
+    "range": "11/6/2025 8am - 11/13/2025 8am",
+    "start": "2025-11-06T05:00:00.000Z",
+    "end": "2025-11-13T05:00:00.000Z",
+    "user": {
+      "name": "Alice Johnson",
+      "email": "alice.johnson@example.com",
+      "phone": "+1-555-100-0001",
+      "pager": "10001"
+    },
+    "holiday": ""
+  },
+  {
+    "range": "11/13/2025 8am - 11/20/2025 8am",
+    "start": "2025-11-13T05:00:00.000Z",
+    "end": "2025-11-20T05:00:00.000Z",
+    "user": {
+      "name": "Bob Smith",
+      "email": "bob.smith@example.com",
+      "phone": "+1-555-100-0002",
+      "pager": "10002"
+    },
+    "holiday": ""
+  },
+  {
+    "range": "11/20/2025 8am - 11/27/2025 8am",
+    "start": "2025-11-20T05:00:00.000Z",
+    "end": "2025-11-27T05:00:00.000Z",
+    "user": {
+      "name": "Carol Lee",
+      "email": "carol.lee@example.com",
+      "phone": "+1-555-100-0003",
+      "pager": "10003"
+    },
+    "holiday": "Thursday, Thanksgiving Day"
+  },
+  {
+    "range": "11/27/2025 8am - 12/4/2025 8am",
+    "start": "2025-11-27T05:00:00.000Z",
+    "end": "2025-12-04T05:00:00.000Z",
+    "user": {
+      "name": "David Kim",
+      "email": "david.kim@example.com",
+      "phone": "+1-555-100-0004",
+      "pager": "10004"
+    },
+    "holiday": ""
+  },
+  {
+    "range": "12/4/2025 8am - 12/11/2025 8am",
+    "start": "2025-12-04T05:00:00.000Z",
+    "end": "2025-12-11T05:00:00.000Z",
+    "user": {
+      "name": "Eva Brown",
+      "email": "eva.brown@example.com",
+      "phone": "+1-555-100-0005",
+      "pager": "10005"
+    },
+    "holiday": ""
+  },
+  {
+    "range": "12/11/2025 8am - 12/18/2025 8am",
+    "start": "2025-12-11T05:00:00.000Z",
+    "end": "2025-12-18T05:00:00.000Z",
+    "user": {
+      "name": "Frank Green",
+      "email": "frank.green@example.com",
+      "phone": "+1-555-100-0006",
+      "pager": "10006"
+    },
+    "holiday": ""
+  },
+  {
+    "range": "12/18/2025 8am - 12/25/2025 8am",
+    "start": "2025-12-18T05:00:00.000Z",
+    "end": "2025-12-25T05:00:00.000Z",
+    "user": {
+      "name": "Grace Miller",
+      "email": "grace.miller@example.com",
+      "phone": "+1-555-100-0007",
+      "pager": "10007"
+    },
+    "holiday": "Thursday, Christmas Day"
+  },
+  {
+    "range": "12/25/2025 8am - 1/1/2026 8am",
+    "start": "2025-12-25T05:00:00.000Z",
+    "end": "2026-01-01T05:00:00.000Z",
+    "user": {
+      "name": "Henry Wilson",
+      "email": "henry.wilson@example.com",
+      "phone": "+1-555-100-0008",
+      "pager": "10008"
+    },
+    "holiday": "Thursday, New Year's Day"
+  },
+  {
+    "range": "1/1/2026 8am - 1/8/2026 8am",
+    "start": "2026-01-01T05:00:00.000Z",
+    "end": "2026-01-08T05:00:00.000Z",
+    "user": {
+      "name": "Ivy Clark",
+      "email": "ivy.clark@example.com",
+      "phone": "+1-555-100-0009",
+      "pager": "10009"
+    },
+    "holiday": ""
+  },
+  {
+    "range": "1/8/2026 8am - 1/15/2026 8am",
+    "start": "2026-01-08T05:00:00.000Z",
+    "end": "2026-01-15T05:00:00.000Z",
+    "user": {
+      "name": "Jack Lewis",
+      "email": "jack.lewis@example.com",
+      "phone": "+1-555-100-0010",
+      "pager": "10010"
+    },
+    "holiday": ""
+  },
+  {
+    "range": "1/15/2026 8am - 1/22/2026 8am",
+    "start": "2026-01-15T05:00:00.000Z",
+    "end": "2026-01-22T05:00:00.000Z",
+    "user": {
+      "name": "Karen Young",
+      "email": "karen.young@example.com",
+      "phone": "+1-555-100-0011",
+      "pager": "10011"
+    },
+    "holiday": "Monday, Martin Luther King Jr. Day"
+  },
+  {
+    "range": "1/22/2026 8am - 1/29/2026 8am",
+    "start": "2026-01-22T05:00:00.000Z",
+    "end": "2026-01-29T05:00:00.000Z",
+    "user": {
+      "name": "Leo Hall",
+      "email": "leo.hall@example.com",
+      "phone": "+1-555-100-0012",
+      "pager": "10012"
+    },
+    "holiday": ""
+  },
+  {
+    "range": "1/29/2026 8am - 2/5/2026 8am",
+    "start": "2026-01-29T05:00:00.000Z",
+    "end": "2026-02-05T05:00:00.000Z",
+    "user": {
+      "name": "Mona Allen",
+      "email": "mona.allen@example.com",
+      "phone": "+1-555-100-0013",
+      "pager": "10013"
+    },
+    "holiday": ""
+  },
+  {
+    "range": "2/5/2026 8am - 2/12/2026 8am",
+    "start": "2026-02-05T05:00:00.000Z",
+    "end": "2026-02-12T05:00:00.000Z",
+    "user": {
+      "name": "Nina Scott",
+      "email": "nina.scott@example.com",
+      "phone": "+1-555-100-0014",
+      "pager": "10014"
+    },
+    "holiday": ""
+  },
+  {
+    "range": "2/12/2026 8am - 2/19/2026 8am",
+    "start": "2026-02-12T05:00:00.000Z",
+    "end": "2026-02-19T05:00:00.000Z",
+    "user": {
+      "name": "Oscar King",
+      "email": "oscar.king@example.com",
+      "phone": "+1-555-100-0015",
+      "pager": "10015"
+    },
+    "holiday": "Monday, President's Day"
+  },
+  {
+    "range": "2/19/2026 8am - 2/26/2026 8am",
+    "start": "2026-02-19T05:00:00.000Z",
+    "end": "2026-02-26T05:00:00.000Z",
+    "user": {
+      "name": "Paula Wright",
+      "email": "paula.wright@example.com",
+      "phone": "+1-555-100-0016",
+      "pager": "10016"
+    },
+    "holiday": ""
+  },
+  {
+    "range": "2/26/2026 8am - 3/5/2026 8am",
+    "start": "2026-02-26T05:00:00.000Z",
+    "end": "2026-03-05T05:00:00.000Z",
+    "user": {
+      "name": "Quinn Baker",
+      "email": "quinn.baker@example.com",
+      "phone": "+1-555-100-0017",
+      "pager": "10017"
+    },
+    "holiday": ""
+  },
+  {
+    "range": "3/5/2026 8am - 3/12/2026 8am",
+    "start": "2026-03-05T05:00:00.000Z",
+    "end": "2026-03-12T04:00:00.000Z",
+    "user": {
+      "name": "Ryan Adams",
+      "email": "ryan.adams@example.com",
+      "phone": "+1-555-100-0018",
+      "pager": "10018"
+    },
+    "holiday": ""
+  },
+  {
+    "range": "3/12/2026 8am - 3/19/2026 8am",
+    "start": "2026-03-12T04:00:00.000Z",
+    "end": "2026-03-19T04:00:00.000Z",
+    "user": {
+      "name": "Sara Nelson",
+      "email": "sara.nelson@example.com",
+      "phone": "+1-555-100-0019",
+      "pager": "10019"
+    },
+    "holiday": ""
+  },
+  {
+    "range": "3/19/2026 8am - 3/26/2026 8am",
+    "start": "2026-03-19T04:00:00.000Z",
+    "end": "2026-03-26T04:00:00.000Z",
+    "user": {
+      "name": "Tom Perez",
+      "email": "tom.perez@example.com",
+      "phone": "+1-555-100-0020",
+      "pager": "10020"
+    },
+    "holiday": ""
+  },
+  {
+    "range": "3/26/2026 8am - 4/2/2026 8am",
+    "start": "2026-03-26T04:00:00.000Z",
+    "end": "2026-04-02T04:00:00.000Z",
+    "user": {
+      "name": "Alice Johnson",
+      "email": "alice.johnson@example.com",
+      "phone": "+1-555-100-0001",
+      "pager": "10001"
+    },
+    "holiday": ""
+  },
+  {
+    "range": "4/2/2026 8am - 4/9/2026 8am",
+    "start": "2026-04-02T04:00:00.000Z",
+    "end": "2026-04-09T04:00:00.000Z",
+    "user": {
+      "name": "Bob Smith",
+      "email": "bob.smith@example.com",
+      "phone": "+1-555-100-0002",
+      "pager": "10002"
+    },
+    "holiday": ""
+  },
+  {
+    "range": "4/9/2026 8am - 4/16/2026 8am",
+    "start": "2026-04-09T04:00:00.000Z",
+    "end": "2026-04-16T04:00:00.000Z",
+    "user": {
+      "name": "Carol Lee",
+      "email": "carol.lee@example.com",
+      "phone": "+1-555-100-0003",
+      "pager": "10003"
+    },
+    "holiday": ""
+  },
+  {
+    "range": "4/16/2026 8am - 4/23/2026 8am",
+    "start": "2026-04-16T04:00:00.000Z",
+    "end": "2026-04-23T04:00:00.000Z",
+    "user": {
+      "name": "David Kim",
+      "email": "david.kim@example.com",
+      "phone": "+1-555-100-0004",
+      "pager": "10004"
+    },
+    "holiday": "Monday, Patriot's Day"
+  },
+  {
+    "range": "4/23/2026 8am - 4/30/2026 8am",
+    "start": "2026-04-23T04:00:00.000Z",
+    "end": "2026-04-30T04:00:00.000Z",
+    "user": {
+      "name": "Eva Brown",
+      "email": "eva.brown@example.com",
+      "phone": "+1-555-100-0005",
+      "pager": "10005"
+    },
+    "holiday": ""
+  },
+  {
+    "range": "4/30/2026 8am - 5/7/2026 8am",
+    "start": "2026-04-30T04:00:00.000Z",
+    "end": "2026-05-07T04:00:00.000Z",
+    "user": {
+      "name": "Frank Green",
+      "email": "frank.green@example.com",
+      "phone": "+1-555-100-0006",
+      "pager": "10006"
+    },
+    "holiday": ""
+  },
+  {
+    "range": "5/7/2026 8am - 5/14/2026 8am",
+    "start": "2026-05-07T04:00:00.000Z",
+    "end": "2026-05-14T04:00:00.000Z",
+    "user": {
+      "name": "Grace Miller",
+      "email": "grace.miller@example.com",
+      "phone": "+1-555-100-0007",
+      "pager": "10007"
+    },
+    "holiday": ""
+  },
+  {
+    "range": "5/14/2026 8am - 5/21/2026 8am",
+    "start": "2026-05-14T04:00:00.000Z",
+    "end": "2026-05-21T04:00:00.000Z",
+    "user": {
+      "name": "Henry Wilson",
+      "email": "henry.wilson@example.com",
+      "phone": "+1-555-100-0008",
+      "pager": "10008"
+    },
+    "holiday": ""
+  },
+  {
+    "range": "5/21/2026 8am - 5/28/2026 8am",
+    "start": "2026-05-21T04:00:00.000Z",
+    "end": "2026-05-28T04:00:00.000Z",
+    "user": {
+      "name": "Ivy Clark",
+      "email": "ivy.clark@example.com",
+      "phone": "+1-555-100-0009",
+      "pager": "10009"
+    },
+    "holiday": "Monday, Memorial Day"
+  },
+  {
+    "range": "5/28/2026 8am - 6/4/2026 8am",
+    "start": "2026-05-28T04:00:00.000Z",
+    "end": "2026-06-04T04:00:00.000Z",
+    "user": {
+      "name": "Jack Lewis",
+      "email": "jack.lewis@example.com",
+      "phone": "+1-555-100-0010",
+      "pager": "10010"
+    },
+    "holiday": ""
+  },
+  {
+    "range": "6/4/2026 8am - 6/11/2026 8am",
+    "start": "2026-06-04T04:00:00.000Z",
+    "end": "2026-06-11T04:00:00.000Z",
+    "user": {
+      "name": "Karen Young",
+      "email": "karen.young@example.com",
+      "phone": "+1-555-100-0011",
+      "pager": "10011"
+    },
+    "holiday": ""
+  },
+  {
+    "range": "6/11/2026 8am - 6/18/2026 8am",
+    "start": "2026-06-11T04:00:00.000Z",
+    "end": "2026-06-18T04:00:00.000Z",
+    "user": {
+      "name": "Leo Hall",
+      "email": "leo.hall@example.com",
+      "phone": "+1-555-100-0012",
+      "pager": "10012"
+    },
+    "holiday": ""
+  },
+  {
+    "range": "6/18/2026 8am - 6/25/2026 8am",
+    "start": "2026-06-18T04:00:00.000Z",
+    "end": "2026-06-25T04:00:00.000Z",
+    "user": {
+      "name": "Mona Allen",
+      "email": "mona.allen@example.com",
+      "phone": "+1-555-100-0013",
+      "pager": "10013"
+    },
+    "holiday": "Friday, Juneteenth"
+  },
+  {
+    "range": "6/25/2026 8am - 7/2/2026 8am",
+    "start": "2026-06-25T04:00:00.000Z",
+    "end": "2026-07-02T04:00:00.000Z",
+    "user": {
+      "name": "Nina Scott",
+      "email": "nina.scott@example.com",
+      "phone": "+1-555-100-0014",
+      "pager": "10014"
+    },
+    "holiday": ""
+  },
+  {
+    "range": "7/2/2026 8am - 7/9/2026 8am",
+    "start": "2026-07-02T04:00:00.000Z",
+    "end": "2026-07-09T04:00:00.000Z",
+    "user": {
+      "name": "Oscar King",
+      "email": "oscar.king@example.com",
+      "phone": "+1-555-100-0015",
+      "pager": "10015"
+    },
+    "holiday": "Friday, Independence Day"
+  },
+  {
+    "range": "7/9/2026 8am - 7/16/2026 8am",
+    "start": "2026-07-09T04:00:00.000Z",
+    "end": "2026-07-16T04:00:00.000Z",
+    "user": {
+      "name": "Paula Wright",
+      "email": "paula.wright@example.com",
+      "phone": "+1-555-100-0016",
+      "pager": "10016"
+    },
+    "holiday": ""
+  },
+  {
+    "range": "7/16/2026 8am - 7/23/2026 8am",
+    "start": "2026-07-16T04:00:00.000Z",
+    "end": "2026-07-23T04:00:00.000Z",
+    "user": {
+      "name": "Quinn Baker",
+      "email": "quinn.baker@example.com",
+      "phone": "+1-555-100-0017",
+      "pager": "10017"
+    },
+    "holiday": ""
+  },
+  {
+    "range": "7/23/2026 8am - 7/30/2026 8am",
+    "start": "2026-07-23T04:00:00.000Z",
+    "end": "2026-07-30T04:00:00.000Z",
+    "user": {
+      "name": "Ryan Adams",
+      "email": "ryan.adams@example.com",
+      "phone": "+1-555-100-0018",
+      "pager": "10018"
+    },
+    "holiday": ""
+  },
+  {
+    "range": "7/30/2026 8am - 8/6/2026 8am",
+    "start": "2026-07-30T04:00:00.000Z",
+    "end": "2026-08-06T04:00:00.000Z",
+    "user": {
+      "name": "Sara Nelson",
+      "email": "sara.nelson@example.com",
+      "phone": "+1-555-100-0019",
+      "pager": "10019"
+    },
+    "holiday": ""
+  },
+  {
+    "range": "8/6/2026 8am - 8/13/2026 8am",
+    "start": "2026-08-06T04:00:00.000Z",
+    "end": "2026-08-13T04:00:00.000Z",
+    "user": {
+      "name": "Tom Perez",
+      "email": "tom.perez@example.com",
+      "phone": "+1-555-100-0020",
+      "pager": "10020"
+    },
+    "holiday": ""
+  },
+  {
+    "range": "8/13/2026 8am - 8/20/2026 8am",
+    "start": "2026-08-13T04:00:00.000Z",
+    "end": "2026-08-20T04:00:00.000Z",
+    "user": {
+      "name": "Alice Johnson",
+      "email": "alice.johnson@example.com",
+      "phone": "+1-555-100-0001",
+      "pager": "10001"
+    },
+    "holiday": ""
+  },
+  {
+    "range": "8/20/2026 8am - 8/27/2026 8am",
+    "start": "2026-08-20T04:00:00.000Z",
+    "end": "2026-08-27T04:00:00.000Z",
+    "user": {
+      "name": "Bob Smith",
+      "email": "bob.smith@example.com",
+      "phone": "+1-555-100-0002",
+      "pager": "10002"
+    },
+    "holiday": ""
+  },
+  {
+    "range": "8/27/2026 8am - 9/3/2026 8am",
+    "start": "2026-08-27T04:00:00.000Z",
+    "end": "2026-09-03T04:00:00.000Z",
+    "user": {
+      "name": "Carol Lee",
+      "email": "carol.lee@example.com",
+      "phone": "+1-555-100-0003",
+      "pager": "10003"
+    },
+    "holiday": ""
+  },
+  {
+    "range": "9/3/2026 8am - 9/10/2026 8am",
+    "start": "2026-09-03T04:00:00.000Z",
+    "end": "2026-09-10T04:00:00.000Z",
+    "user": {
+      "name": "David Kim",
+      "email": "david.kim@example.com",
+      "phone": "+1-555-100-0004",
+      "pager": "10004"
+    },
+    "holiday": "Monday, Labor Day"
+  },
+  {
+    "range": "9/10/2026 8am - 9/17/2026 8am",
+    "start": "2026-09-10T04:00:00.000Z",
+    "end": "2026-09-17T04:00:00.000Z",
+    "user": {
+      "name": "Eva Brown",
+      "email": "eva.brown@example.com",
+      "phone": "+1-555-100-0005",
+      "pager": "10005"
+    },
+    "holiday": ""
+  },
+  {
+    "range": "9/17/2026 8am - 9/24/2026 8am",
+    "start": "2026-09-17T04:00:00.000Z",
+    "end": "2026-09-24T04:00:00.000Z",
+    "user": {
+      "name": "Frank Green",
+      "email": "frank.green@example.com",
+      "phone": "+1-555-100-0006",
+      "pager": "10006"
+    },
+    "holiday": ""
+  },
+  {
+    "range": "9/24/2026 8am - 10/1/2026 8am",
+    "start": "2026-09-24T04:00:00.000Z",
+    "end": "2026-10-01T04:00:00.000Z",
+    "user": {
+      "name": "Grace Miller",
+      "email": "grace.miller@example.com",
+      "phone": "+1-555-100-0007",
+      "pager": "10007"
+    },
+    "holiday": ""
+  },
+  {
+    "range": "10/1/2026 8am - 10/8/2026 8am",
+    "start": "2026-10-01T04:00:00.000Z",
+    "end": "2026-10-08T04:00:00.000Z",
+    "user": {
+      "name": "Henry Wilson",
+      "email": "henry.wilson@example.com",
+      "phone": "+1-555-100-0008",
+      "pager": "10008"
+    },
+    "holiday": ""
+  },
+  {
+    "range": "10/8/2026 8am - 10/15/2026 8am",
+    "start": "2026-10-08T04:00:00.000Z",
+    "end": "2026-10-15T04:00:00.000Z",
+    "user": {
+      "name": "Ivy Clark",
+      "email": "ivy.clark@example.com",
+      "phone": "+1-555-100-0009",
+      "pager": "10009"
+    },
+    "holiday": ""
+  },
+  {
+    "range": "10/15/2026 8am - 10/22/2026 8am",
+    "start": "2026-10-15T04:00:00.000Z",
+    "end": "2026-10-22T04:00:00.000Z",
+    "user": {
+      "name": "Jack Lewis",
+      "email": "jack.lewis@example.com",
+      "phone": "+1-555-100-0010",
+      "pager": "10010"
+    },
+    "holiday": ""
+  },
+  {
+    "range": "10/22/2026 8am - 10/29/2026 8am",
+    "start": "2026-10-22T04:00:00.000Z",
+    "end": "2026-10-29T04:00:00.000Z",
+    "user": {
+      "name": "Karen Young",
+      "email": "karen.young@example.com",
+      "phone": "+1-555-100-0011",
+      "pager": "10011"
+    },
+    "holiday": ""
+  },
+  {
+    "range": "10/29/2026 8am - 11/5/2026 8am",
+    "start": "2026-10-29T04:00:00.000Z",
+    "end": "2026-11-05T05:00:00.000Z",
+    "user": {
+      "name": "Leo Hall",
+      "email": "leo.hall@example.com",
+      "phone": "+1-555-100-0012",
+      "pager": "10012"
+    },
+    "holiday": ""
+  },
+  {
+    "range": "11/5/2026 8am - 11/12/2026 8am",
+    "start": "2026-11-05T05:00:00.000Z",
+    "end": "2026-11-12T05:00:00.000Z",
+    "user": {
+      "name": "Mona Allen",
+      "email": "mona.allen@example.com",
+      "phone": "+1-555-100-0013",
+      "pager": "10013"
+    },
+    "holiday": ""
+  },
+  {
+    "range": "11/12/2026 8am - 11/19/2026 8am",
+    "start": "2026-11-12T05:00:00.000Z",
+    "end": "2026-11-19T05:00:00.000Z",
+    "user": {
+      "name": "Nina Scott",
+      "email": "nina.scott@example.com",
+      "phone": "+1-555-100-0014",
+      "pager": "10014"
+    },
+    "holiday": ""
+  },
+  {
+    "range": "11/19/2026 8am - 11/26/2026 8am",
+    "start": "2026-11-19T05:00:00.000Z",
+    "end": "2026-11-26T05:00:00.000Z",
+    "user": {
+      "name": "Oscar King",
+      "email": "oscar.king@example.com",
+      "phone": "+1-555-100-0015",
+      "pager": "10015"
+    },
+    "holiday": "Thursday, Thanksgiving Day"
+  },
+  {
+    "range": "11/26/2026 8am - 12/3/2026 8am",
+    "start": "2026-11-26T05:00:00.000Z",
+    "end": "2026-12-03T05:00:00.000Z",
+    "user": {
+      "name": "Paula Wright",
+      "email": "paula.wright@example.com",
+      "phone": "+1-555-100-0016",
+      "pager": "10016"
+    },
+    "holiday": ""
+  },
+  {
+    "range": "12/3/2026 8am - 12/10/2026 8am",
+    "start": "2026-12-03T05:00:00.000Z",
+    "end": "2026-12-10T05:00:00.000Z",
+    "user": {
+      "name": "Quinn Baker",
+      "email": "quinn.baker@example.com",
+      "phone": "+1-555-100-0017",
+      "pager": "10017"
+    },
+    "holiday": ""
+  },
+  {
+    "range": "12/10/2026 8am - 12/17/2026 8am",
+    "start": "2026-12-10T05:00:00.000Z",
+    "end": "2026-12-17T05:00:00.000Z",
+    "user": {
+      "name": "Ryan Adams",
+      "email": "ryan.adams@example.com",
+      "phone": "+1-555-100-0018",
+      "pager": "10018"
+    },
+    "holiday": ""
+  },
+  {
+    "range": "12/17/2026 8am - 12/24/2026 8am",
+    "start": "2026-12-17T05:00:00.000Z",
+    "end": "2026-12-24T05:00:00.000Z",
+    "user": {
+      "name": "Sara Nelson",
+      "email": "sara.nelson@example.com",
+      "phone": "+1-555-100-0019",
+      "pager": "10019"
+    },
+    "holiday": ""
+  },
+  {
+    "range": "12/24/2026 8am - 12/31/2026 8am",
+    "start": "2026-12-24T05:00:00.000Z",
+    "end": "2026-12-31T05:00:00.000Z",
+    "user": {
+      "name": "Tom Perez",
+      "email": "tom.perez@example.com",
+      "phone": "+1-555-100-0020",
+      "pager": "10020"
+    },
+    "holiday": "Friday, Christmas Day"
+  },
+  {
+    "range": "12/31/2026 8am - 1/7/2027 8am",
+    "start": "2026-12-31T05:00:00.000Z",
+    "end": "2027-01-07T05:00:00.000Z",
+    "user": {
+      "name": "Alice Johnson",
+      "email": "alice.johnson@example.com",
+      "phone": "+1-555-100-0001",
+      "pager": "10001"
+    },
+    "holiday": "Friday, New Year's Day"
+  },
+  {
+    "range": "1/7/2027 8am - 1/14/2027 8am",
+    "start": "2027-01-07T05:00:00.000Z",
+    "end": "2027-01-14T05:00:00.000Z",
+    "user": {
+      "name": "Bob Smith",
+      "email": "bob.smith@example.com",
+      "phone": "+1-555-100-0002",
+      "pager": "10002"
+    },
+    "holiday": ""
+  },
+  {
+    "range": "1/14/2027 8am - 1/21/2027 8am",
+    "start": "2027-01-14T05:00:00.000Z",
+    "end": "2027-01-21T05:00:00.000Z",
+    "user": {
+      "name": "Carol Lee",
+      "email": "carol.lee@example.com",
+      "phone": "+1-555-100-0003",
+      "pager": "10003"
+    },
+    "holiday": "Monday, Martin Luther King Jr. Day"
+  },
+  {
+    "range": "1/21/2027 8am - 1/28/2027 8am",
+    "start": "2027-01-21T05:00:00.000Z",
+    "end": "2027-01-28T05:00:00.000Z",
+    "user": {
+      "name": "David Kim",
+      "email": "david.kim@example.com",
+      "phone": "+1-555-100-0004",
+      "pager": "10004"
+    },
+    "holiday": ""
+  },
+  {
+    "range": "1/28/2027 8am - 2/4/2027 8am",
+    "start": "2027-01-28T05:00:00.000Z",
+    "end": "2027-02-04T05:00:00.000Z",
+    "user": {
+      "name": "Eva Brown",
+      "email": "eva.brown@example.com",
+      "phone": "+1-555-100-0005",
+      "pager": "10005"
+    },
+    "holiday": ""
+  },
+  {
+    "range": "2/4/2027 8am - 2/11/2027 8am",
+    "start": "2027-02-04T05:00:00.000Z",
+    "end": "2027-02-11T05:00:00.000Z",
+    "user": {
+      "name": "Frank Green",
+      "email": "frank.green@example.com",
+      "phone": "+1-555-100-0006",
+      "pager": "10006"
+    },
+    "holiday": ""
+  },
+  {
+    "range": "2/11/2027 8am - 2/18/2027 8am",
+    "start": "2027-02-11T05:00:00.000Z",
+    "end": "2027-02-18T05:00:00.000Z",
+    "user": {
+      "name": "Grace Miller",
+      "email": "grace.miller@example.com",
+      "phone": "+1-555-100-0007",
+      "pager": "10007"
+    },
+    "holiday": "Monday, President's Day"
+  },
+  {
+    "range": "2/18/2027 8am - 2/25/2027 8am",
+    "start": "2027-02-18T05:00:00.000Z",
+    "end": "2027-02-25T05:00:00.000Z",
+    "user": {
+      "name": "Henry Wilson",
+      "email": "henry.wilson@example.com",
+      "phone": "+1-555-100-0008",
+      "pager": "10008"
+    },
+    "holiday": ""
+  },
+  {
+    "range": "2/25/2027 8am - 3/4/2027 8am",
+    "start": "2027-02-25T05:00:00.000Z",
+    "end": "2027-03-04T05:00:00.000Z",
+    "user": {
+      "name": "Ivy Clark",
+      "email": "ivy.clark@example.com",
+      "phone": "+1-555-100-0009",
+      "pager": "10009"
+    },
+    "holiday": ""
+  },
+  {
+    "range": "3/4/2027 8am - 3/11/2027 8am",
+    "start": "2027-03-04T05:00:00.000Z",
+    "end": "2027-03-11T05:00:00.000Z",
+    "user": {
+      "name": "Jack Lewis",
+      "email": "jack.lewis@example.com",
+      "phone": "+1-555-100-0010",
+      "pager": "10010"
+    },
+    "holiday": ""
+  },
+  {
+    "range": "3/11/2027 8am - 3/18/2027 8am",
+    "start": "2027-03-11T05:00:00.000Z",
+    "end": "2027-03-18T04:00:00.000Z",
+    "user": {
+      "name": "Karen Young",
+      "email": "karen.young@example.com",
+      "phone": "+1-555-100-0011",
+      "pager": "10011"
+    },
+    "holiday": ""
+  },
+  {
+    "range": "3/18/2027 8am - 3/25/2027 8am",
+    "start": "2027-03-18T04:00:00.000Z",
+    "end": "2027-03-25T04:00:00.000Z",
+    "user": {
+      "name": "Leo Hall",
+      "email": "leo.hall@example.com",
+      "phone": "+1-555-100-0012",
+      "pager": "10012"
+    },
+    "holiday": ""
+  },
+  {
+    "range": "3/25/2027 8am - 4/1/2027 8am",
+    "start": "2027-03-25T04:00:00.000Z",
+    "end": "2027-04-01T04:00:00.000Z",
+    "user": {
+      "name": "Mona Allen",
+      "email": "mona.allen@example.com",
+      "phone": "+1-555-100-0013",
+      "pager": "10013"
+    },
+    "holiday": ""
+  },
+  {
+    "range": "4/1/2027 8am - 4/8/2027 8am",
+    "start": "2027-04-01T04:00:00.000Z",
+    "end": "2027-04-08T04:00:00.000Z",
+    "user": {
+      "name": "Nina Scott",
+      "email": "nina.scott@example.com",
+      "phone": "+1-555-100-0014",
+      "pager": "10014"
+    },
+    "holiday": ""
+  },
+  {
+    "range": "4/8/2027 8am - 4/15/2027 8am",
+    "start": "2027-04-08T04:00:00.000Z",
+    "end": "2027-04-15T04:00:00.000Z",
+    "user": {
+      "name": "Oscar King",
+      "email": "oscar.king@example.com",
+      "phone": "+1-555-100-0015",
+      "pager": "10015"
+    },
+    "holiday": ""
+  },
+  {
+    "range": "4/15/2027 8am - 4/22/2027 8am",
+    "start": "2027-04-15T04:00:00.000Z",
+    "end": "2027-04-22T04:00:00.000Z",
+    "user": {
+      "name": "Paula Wright",
+      "email": "paula.wright@example.com",
+      "phone": "+1-555-100-0016",
+      "pager": "10016"
+    },
+    "holiday": "Monday, Patriot's Day"
+  },
+  {
+    "range": "4/22/2027 8am - 4/29/2027 8am",
+    "start": "2027-04-22T04:00:00.000Z",
+    "end": "2027-04-29T04:00:00.000Z",
+    "user": {
+      "name": "Quinn Baker",
+      "email": "quinn.baker@example.com",
+      "phone": "+1-555-100-0017",
+      "pager": "10017"
+    },
+    "holiday": ""
+  },
+  {
+    "range": "4/29/2027 8am - 5/6/2027 8am",
+    "start": "2027-04-29T04:00:00.000Z",
+    "end": "2027-05-06T04:00:00.000Z",
+    "user": {
+      "name": "Ryan Adams",
+      "email": "ryan.adams@example.com",
+      "phone": "+1-555-100-0018",
+      "pager": "10018"
+    },
+    "holiday": ""
+  },
+  {
+    "range": "5/6/2027 8am - 5/13/2027 8am",
+    "start": "2027-05-06T04:00:00.000Z",
+    "end": "2027-05-13T04:00:00.000Z",
+    "user": {
+      "name": "Sara Nelson",
+      "email": "sara.nelson@example.com",
+      "phone": "+1-555-100-0019",
+      "pager": "10019"
+    },
+    "holiday": ""
+  },
+  {
+    "range": "5/13/2027 8am - 5/20/2027 8am",
+    "start": "2027-05-13T04:00:00.000Z",
+    "end": "2027-05-20T04:00:00.000Z",
+    "user": {
+      "name": "Tom Perez",
+      "email": "tom.perez@example.com",
+      "phone": "+1-555-100-0020",
+      "pager": "10020"
+    },
+    "holiday": ""
+  },
+  {
+    "range": "5/20/2027 8am - 5/27/2027 8am",
+    "start": "2027-05-20T04:00:00.000Z",
+    "end": "2027-05-27T04:00:00.000Z",
+    "user": {
+      "name": "Alice Johnson",
+      "email": "alice.johnson@example.com",
+      "phone": "+1-555-100-0001",
+      "pager": "10001"
+    },
+    "holiday": ""
+  },
+  {
+    "range": "5/27/2027 8am - 6/3/2027 8am",
+    "start": "2027-05-27T04:00:00.000Z",
+    "end": "2027-06-03T04:00:00.000Z",
+    "user": {
+      "name": "Bob Smith",
+      "email": "bob.smith@example.com",
+      "phone": "+1-555-100-0002",
+      "pager": "10002"
+    },
+    "holiday": "Monday, Memorial Day"
+  },
+  {
+    "range": "6/3/2027 8am - 6/10/2027 8am",
+    "start": "2027-06-03T04:00:00.000Z",
+    "end": "2027-06-10T04:00:00.000Z",
+    "user": {
+      "name": "Carol Lee",
+      "email": "carol.lee@example.com",
+      "phone": "+1-555-100-0003",
+      "pager": "10003"
+    },
+    "holiday": ""
+  },
+  {
+    "range": "6/10/2027 8am - 6/17/2027 8am",
+    "start": "2027-06-10T04:00:00.000Z",
+    "end": "2027-06-17T04:00:00.000Z",
+    "user": {
+      "name": "David Kim",
+      "email": "david.kim@example.com",
+      "phone": "+1-555-100-0004",
+      "pager": "10004"
+    },
+    "holiday": ""
+  }
+]
