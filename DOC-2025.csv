@@ -1,0 +1,53 @@
+Week_Number,Start_Date,end_date,Director_Name,Holiday?,holiday_name
+1,1/2/2025,1/9/2025,Mark Hourigan,,
+2,1/9/2025,1/16/2025,Brian Maurer,,
+3,1/16/2025,1/23/2025,Steve Eddington,Yes,Martin Luther King Jr. Day
+4,1/23/2025,1/30/2025,Brad  McDonald,,
+5,1/30/2025,2/6/2025,Paul Ciuc,,
+6,2/6/2025,2/13/2025,Christian  Robitaille,,
+7,2/13/2025,2/20/2025,Brenna Murphy,Yes,President's Day
+8,2/20/2025,2/27/2025,Shira  Rockowitz,,
+9,2/27/2025,3/6/2025,Bassem Samuel,,
+10,3/6/2025,3/13/2025,Abhishek Sardana,,
+11,3/13/2025,3/20/2025,Pat St. Jean,,
+12,3/20/2025,3/27/2025,Brian Venditelli,,
+13,3/27/2025,4/3/2025,Shawn Cheney,,
+14,4/3/2025,4/10/2025,Christine Fallon,,
+15,4/10/2025,4/17/2025,Jared Hawkins,,
+16,4/17/2025,4/24/2025,Christine Fallon,Yes,Patriot's Day
+17,4/24/2025,5/1/2025,David Leary,,
+18,5/1/2025,5/8/2025,Brian Maurer,,
+19,5/8/2025,5/15/2025,Bassem Samuel,,
+20,5/15/2025,5/22/2025,Steve Eddington,,
+21,5/22/2025,5/29/2025,Patrick St. Jean,Yes,Memorial Day
+22,5/29/2025,6/5/2025,Shawn Cheney,,
+23,6/5/2025,6/12/2025,Paul  Ciuc,,
+24,6/12/2025,6/19/2025,Mitchell Wolf,Yes,Juneteenth
+25,6/19/2025,6/26/2025,Nancy Balian,,
+26,6/26/2025,7/3/2025,David Leary,,
+27,7/3/2025,7/10/2025,Christine Fallon,Yes,Independence Day
+28,7/10/2025,7/17/2025,Patrick St. Jean,,
+29,7/17/2025,7/24/2025,Mark Hourigan,,
+30,7/24/2025,7/31/2025,Nancy Balian,,
+31,7/31/2025,8/7/2025,Brenna Murphy,,
+32,8/7/2025,8/14/2025,,,
+33,8/14/2025,8/21/2025,,,
+34,8/21/2025,8/28/2025,Shira  Rockowitz,,
+35,8/28/2025,9/4/2025,Mitchell Wolf,Yes,Labor Day
+36,9/4/2025,9/11/2025,Sonal Bahl,,
+37,9/11/2025,9/18/2025,Abhishek Sardana,,
+38,9/18/2025,9/25/2025,Michael Sperling,,
+39,9/25/2025,10/2/2025,Brian Venditelli,,
+40,10/2/2025,10/9/2025,Billy Guen,,
+41,10/9/2025,10/16/2025,,,
+42,10/16/2025,10/23/2025,Jessica Cipro,,
+43,10/23/2025,10/30/2025,David Leary,,
+44,10/30/2025,11/6/2025,Mitchell Wolf,,
+45,11/6/2025,11/13/2025,Sonal Bahl,,
+46,11/13/2025,11/20/2025,Nancy Balian,,
+47,11/20/2025,11/27/2025,Shawn  Cheney,Yes,Thanksgiving Day
+48,11/27/2025,12/4/2025,Judy Banh,,
+49,12/4/2025,12/11/2025,Paul  Ciuc,,
+50,12/11/2025,12/18/2025,Steve Eddington,,
+51,12/18/2025,12/25/2025,Jessica Dryjowicz,Yes,Christmas Day
+52,12/25/2025,12/31/2025,,,
