@@ -147,6 +147,81 @@ app.post('/api/rotation_2026', (req, res) => {
     });
 });
 
+// GET /api/calendars - return us_holidays.json
+app.get('/api/rotation_2027', (req, res) => {
+    const holidaysPath = path.join(__dirname, '../rotation_2027.json');
+    fs.readFile(holidaysPath, 'utf8', (err, data) => {
+        if (err) return res.status(500).json({ error: 'Failed to read directors file' });
+        res.json(JSON.parse(data));
+    });
+});
+
+// POST /api/rotation_2026 - save rotation_2026.json
+app.post('/api/rotation_2027', (req, res) => {
+    const rotationPath = path.join(__dirname, '../rotation_2027.json');
+    const rotationData = JSON.stringify(req.body, null, 2);
+    fs.writeFile(rotationPath, rotationData, 'utf8', (err) => {
+        if (err) return res.status(500).json({ error: 'Failed to save rotation_2027 file' });
+        res.json({ message: 'Rotation for 2028 saved successfully' });
+    });
+});
+
+// GET /api/calendars - return us_holidays.json
+app.get('/api/rotation_2028', (req, res) => {
+    const holidaysPath = path.join(__dirname, '../rotation_2028.json');
+    fs.readFile(holidaysPath, 'utf8', (err, data) => {
+        if (err) return res.status(500).json({ error: 'Failed to read directors file' });
+        res.json(JSON.parse(data));
+    });
+});
+
+// POST /api/rotation_2026 - save rotation_2026.json
+app.post('/api/rotation_2028', (req, res) => {
+    const rotationPath = path.join(__dirname, '../rotation_2028.json');
+    const rotationData = JSON.stringify(req.body, null, 2);
+    fs.writeFile(rotationPath, rotationData, 'utf8', (err) => {
+        if (err) return res.status(500).json({ error: 'Failed to save rotation_2028 file' });
+        res.json({ message: 'Rotation for 2028 saved successfully' });
+    });
+});
+
+// GET /api/calendars - return us_holidays.json
+app.get('/api/rotation_2029', (req, res) => {
+    const holidaysPath = path.join(__dirname, '../rotation_2029.json');
+    fs.readFile(holidaysPath, 'utf8', (err, data) => {
+        if (err) return res.status(500).json({ error: 'Failed to read directors file' });
+        res.json(JSON.parse(data));
+    });
+});
+
+// POST /api/rotation_2026 - save rotation_2026.json
+app.post('/api/rotation_2029', (req, res) => {
+    const rotationPath = path.join(__dirname, '../rotation_2029.json');
+    const rotationData = JSON.stringify(req.body, null, 2);
+    fs.writeFile(rotationPath, rotationData, 'utf8', (err) => {
+        if (err) return res.status(500).json({ error: 'Failed to save rotation_2029 file' });
+        res.json({ message: 'Rotation for 2028 saved successfully' });
+    });
+});
+
+// GET /api/calendars - return us_holidays.json
+app.get('/api/rotation_2030', (req, res) => {
+    const holidaysPath = path.join(__dirname, '../rotation_2030.json');
+    fs.readFile(holidaysPath, 'utf8', (err, data) => {
+        if (err) return res.status(500).json({ error: 'Failed to read directors file' });
+        res.json(JSON.parse(data));
+    });
+});
+
+// POST /api/rotation_2026 - save rotation_2026.json
+app.post('/api/rotation_2030', (req, res) => {
+    const rotationPath = path.join(__dirname, '../rotation_2030.json');
+    const rotationData = JSON.stringify(req.body, null, 2);
+    fs.writeFile(rotationPath, rotationData, 'utf8', (err) => {
+        if (err) return res.status(500).json({ error: 'Failed to save rotation_2030 file' });
+        res.json({ message: 'Rotation for 2028 saved successfully' });
+    });
+});
 
 // Define a simple route
 app.get('/', (req, res) => {

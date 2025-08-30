@@ -1,418 +1,420 @@
 [
+  
   {
     "week": 1,
-    "startDate": "2026-01-01",
-    "endDate": "2026-01-08",
+    "startDate": "1/1/2026",
+    "endDate": "1/8/2026",
     "director": "Brian Venditelli",
     "isHoliday": "Yes",
     "holidayName": "New Year's Day"
   },
   {
     "week": 2,
-    "startDate": "2026-01-08",
-    "endDate": "2026-01-15",
-    "director": "Marie Bylund",
+    "startDate": "1/8/2026",
+    "endDate": "1/15/2026",
+    "director": "Paul Ciuc",
     "isHoliday": "",
     "holidayName": ""
   },
   {
     "week": 3,
-    "startDate": "2026-01-15",
-    "endDate": "2026-01-22",
+    "startDate": "1/15/2026",
+    "endDate": "1/22/2026",
     "director": "Frank Thayer",
     "isHoliday": "Yes",
     "holidayName": "Martin Luther King Jr. Day"
   },
   {
     "week": 4,
-    "startDate": "2026-01-22",
-    "endDate": "2026-01-29",
-    "director": "Shannon Duncan",
+    "startDate": "1/22/2026",
+    "endDate": "1/29/2026",
+    "director": "Mark Hourigan",
     "isHoliday": "",
     "holidayName": ""
   },
   {
     "week": 5,
-    "startDate": "2026-01-29",
-    "endDate": "2026-02-05",
-    "director": "Jessica Cipro",
+    "startDate": "1/29/2026",
+    "endDate": "2/5/2026",
+    "director": "David Leary",
     "isHoliday": "",
     "holidayName": ""
   },
   {
     "week": 6,
-    "startDate": "2026-02-05",
-    "endDate": "2026-02-12",
-    "director": "Judy Banh",
+    "startDate": "2/5/2026",
+    "endDate": "2/12/2026",
+    "director": "Brian Maurer",
     "isHoliday": "",
     "holidayName": ""
   },
   {
     "week": 7,
-    "startDate": "2026-02-12",
-    "endDate": "2026-02-19",
+    "startDate": "2/12/2026",
+    "endDate": "2/19/2026",
     "director": "Michael Sperling",
     "isHoliday": "Yes",
     "holidayName": "President's Day"
   },
   {
     "week": 8,
-    "startDate": "2026-02-19",
-    "endDate": "2026-02-26",
-    "director": "Jessica Dryjowicz",
+    "startDate": "2/19/2026",
+    "endDate": "2/26/2026",
+    "director": "Shira Rockowitz",
     "isHoliday": "",
     "holidayName": ""
   },
   {
     "week": 9,
-    "startDate": "2026-02-26",
-    "endDate": "2026-03-05",
-    "director": "Shawn Cheney",
-    "isHoliday": "",
-    "holidayName": ""
-  },
-  {
-    "week": 10,
-    "startDate": "2026-03-05",
-    "endDate": "2026-03-12",
-    "director": "Paul Ciuc",
-    "isHoliday": "",
-    "holidayName": ""
-  },
-  {
-    "week": 11,
-    "startDate": "2026-03-12",
-    "endDate": "2026-03-19",
-    "director": "Steve Eddington",
-    "isHoliday": "",
-    "holidayName": ""
-  },
-  {
-    "week": 12,
-    "startDate": "2026-03-19",
-    "endDate": "2026-03-26",
-    "director": "Patrick Jean",
-    "isHoliday": "",
-    "holidayName": ""
-  },
-  {
-    "week": 13,
-    "startDate": "2026-03-26",
-    "endDate": "2026-04-02",
-    "director": "Christine Fallon",
-    "isHoliday": "",
-    "holidayName": ""
-  },
-  {
-    "week": 14,
-    "startDate": "2026-04-02",
-    "endDate": "2026-04-09",
-    "director": "Mitchell Wolf",
-    "isHoliday": "",
-    "holidayName": ""
-  },
-  {
-    "week": 15,
-    "startDate": "2026-04-09",
-    "endDate": "2026-04-16",
+    "startDate": "2/26/2026",
+    "endDate": "3/5/2026",
     "director": "Marie Bylund",
     "isHoliday": "",
     "holidayName": ""
   },
   {
+    "week": 10,
+    "startDate": "3/5/2026",
+    "endDate": "3/12/2026",
+    "director": "Jessica Cipro",
+    "isHoliday": "",
+    "holidayName": ""
+  },
+  {
+    "week": 11,
+    "startDate": "3/12/2026",
+    "endDate": "3/19/2026",
+    "director": "Jessica Dryjowicz",
+    "isHoliday": "",
+    "holidayName": ""
+  },
+  {
+    "week": 12,
+    "startDate": "3/19/2026",
+    "endDate": "3/26/2026",
+    "director": "Billy Guen",
+    "isHoliday": "",
+    "holidayName": ""
+  },
+  {
+    "week": 13,
+    "startDate": "3/26/2026",
+    "endDate": "4/2/2026",
+    "director": "Shawn Cheney",
+    "isHoliday": "",
+    "holidayName": ""
+  },
+  {
+    "week": 14,
+    "startDate": "4/2/2026",
+    "endDate": "4/9/2026",
+    "director": "Steve Eddington",
+    "isHoliday": "",
+    "holidayName": ""
+  },
+  {
+    "week": 15,
+    "startDate": "4/9/2026",
+    "endDate": "4/16/2026",
+    "director": "Patrick St Jean",
+    "isHoliday": "",
+    "holidayName": ""
+  },
+  {
     "week": 16,
-    "startDate": "2026-04-16",
-    "endDate": "2026-04-23",
+    "startDate": "4/16/2026",
+    "endDate": "4/23/2026",
     "director": "Abhishek Sardana",
     "isHoliday": "Yes",
     "holidayName": "Patriot's Day"
   },
   {
     "week": 17,
-    "startDate": "2026-04-23",
-    "endDate": "2026-04-30",
-    "director": "Shannon Duncan",
+    "startDate": "4/23/2026",
+    "endDate": "4/30/2026",
+    "director": "Judy Banh",
     "isHoliday": "",
     "holidayName": ""
   },
   {
     "week": 18,
-    "startDate": "2026-04-30",
-    "endDate": "2026-05-07",
-    "director": "Frank Thayer",
+    "startDate": "4/30/2026",
+    "endDate": "5/7/2026",
+    "director": "Shannon Duncan",
     "isHoliday": "",
     "holidayName": ""
   },
   {
     "week": 19,
-    "startDate": "2026-05-07",
-    "endDate": "2026-05-14",
-    "director": "Jessica Cipro",
+    "startDate": "5/7/2026",
+    "endDate": "5/14/2026",
+    "director": "Christine Fallon",
     "isHoliday": "",
     "holidayName": ""
   },
   {
     "week": 20,
-    "startDate": "2026-05-14",
-    "endDate": "2026-05-21",
-    "director": "Billy Guen",
+    "startDate": "5/14/2026",
+    "endDate": "5/21/2026",
+    "director": "Mitchell Wolf",
     "isHoliday": "",
     "holidayName": ""
   },
   {
     "week": 21,
-    "startDate": "2026-05-21",
-    "endDate": "2026-05-28",
+    "startDate": "5/21/2026",
+    "endDate": "5/28/2026",
     "director": "Bassem Samuel",
     "isHoliday": "Yes",
     "holidayName": "Memorial Day"
   },
   {
     "week": 22,
-    "startDate": "2026-05-28",
-    "endDate": "2026-06-04",
-    "director": "Michael Sperling",
+    "startDate": "5/28/2026",
+    "endDate": "6/4/2026",
+    "director": "Paul Ciuc",
     "isHoliday": "",
     "holidayName": ""
   },
   {
     "week": 23,
-    "startDate": "2026-06-04",
-    "endDate": "2026-06-11",
-    "director": "Judy Banh",
+    "startDate": "6/4/2026",
+    "endDate": "6/11/2026",
+    "director": "Mark Hourigan",
     "isHoliday": "",
     "holidayName": ""
   },
   {
     "week": 24,
-    "startDate": "2026-06-11",
-    "endDate": "2026-06-18",
-    "director": "Jessica Dryjowicz",
+    "startDate": "6/11/2026",
+    "endDate": "6/18/2026",
+    "director": "Brian Venditelli",
     "isHoliday": "",
     "holidayName": ""
   },
   {
     "week": 25,
-    "startDate": "2026-06-18",
-    "endDate": "2026-06-25",
+    "startDate": "6/18/2026",
+    "endDate": "6/25/2026",
     "director": "Shira Rockowitz",
     "isHoliday": "Yes",
     "holidayName": "Juneteenth"
   },
   {
     "week": 26,
-    "startDate": "2026-06-25",
-    "endDate": "2026-07-02",
-    "director": "Mark Hourigan",
+    "startDate": "6/25/2026",
+    "endDate": "7/2/2026",
+    "director": "Marie Bylund",
     "isHoliday": "",
     "holidayName": ""
   },
   {
     "week": 27,
-    "startDate": "2026-07-02",
-    "endDate": "2026-07-09",
+    "startDate": "7/2/2026",
+    "endDate": "7/9/2026",
     "director": "Brian Maurer",
     "isHoliday": "Yes",
     "holidayName": "Independence Day"
   },
   {
     "week": 28,
-    "startDate": "2026-07-09",
-    "endDate": "2026-07-16",
-    "director": "Brian Venditelli",
+    "startDate": "7/9/2026",
+    "endDate": "7/16/2026",
+    "director": "Jessica Cipro",
     "isHoliday": "",
     "holidayName": ""
   },
   {
     "week": 29,
-    "startDate": "2026-07-16",
-    "endDate": "2026-07-23",
-    "director": "Shawn Cheney",
+    "startDate": "7/16/2026",
+    "endDate": "7/23/2026",
+    "director": "Jessica Dryjowicz",
     "isHoliday": "",
     "holidayName": ""
   },
   {
     "week": 30,
-    "startDate": "2026-07-23",
-    "endDate": "2026-07-30",
-    "director": "Paul Ciuc",
+    "startDate": "7/23/2026",
+    "endDate": "7/30/2026",
+    "director": "Billy Guen",
     "isHoliday": "",
     "holidayName": ""
   },
   {
     "week": 31,
-    "startDate": "2026-07-30",
-    "endDate": "2026-08-06",
-    "director": "Steve Eddington",
+    "startDate": "7/30/2026",
+    "endDate": "8/6/2026",
+    "director": "Michael Sperling",
     "isHoliday": "",
     "holidayName": ""
   },
   {
     "week": 32,
-    "startDate": "2026-08-06",
-    "endDate": "2026-08-13",
-    "director": "Patrick Jean",
+    "startDate": "8/6/2026",
+    "endDate": "8/13/2026",
+    "director": "Frank Thayer",
     "isHoliday": "",
     "holidayName": ""
   },
   {
     "week": 33,
-    "startDate": "2026-08-13",
-    "endDate": "2026-08-20",
-    "director": "Christine Fallon",
+    "startDate": "8/13/2026",
+    "endDate": "8/20/2026",
+    "director": "Shawn Cheney",
     "isHoliday": "",
     "holidayName": ""
   },
   {
     "week": 34,
-    "startDate": "2026-08-20",
-    "endDate": "2026-08-27",
-    "director": "Mitchell Wolf",
+    "startDate": "8/20/2026",
+    "endDate": "8/27/2026",
+    "director": "Steve Eddington",
     "isHoliday": "",
     "holidayName": ""
   },
   {
     "week": 35,
-    "startDate": "2026-08-27",
-    "endDate": "2026-09-03",
-    "director": "Marie Bylund",
+    "startDate": "8/27/2026",
+    "endDate": "9/3/2026",
+    "director": "Patrick St Jean",
     "isHoliday": "",
     "holidayName": ""
   },
   {
     "week": 36,
-    "startDate": "2026-09-03",
-    "endDate": "2026-09-10",
+    "startDate": "9/3/2026",
+    "endDate": "9/10/2026",
     "director": "David Leary",
     "isHoliday": "Yes",
     "holidayName": "Labor Day"
   },
   {
     "week": 37,
-    "startDate": "2026-09-10",
-    "endDate": "2026-09-17",
-    "director": "Shannon Duncan",
-    "isHoliday": "",
-    "holidayName": ""
-  },
-  {
-    "week": 38,
-    "startDate": "2026-09-17",
-    "endDate": "2026-09-24",
-    "director": "Jessica Cipro",
-    "isHoliday": "",
-    "holidayName": ""
-  },
-  {
-    "week": 39,
-    "startDate": "2026-09-24",
-    "endDate": "2026-10-01",
+    "startDate": "9/10/2026",
+    "endDate": "9/17/2026",
     "director": "Judy Banh",
     "isHoliday": "",
     "holidayName": ""
   },
   {
+    "week": 38,
+    "startDate": "9/17/2026",
+    "endDate": "9/24/2026",
+    "director": "Shannon Duncan",
+    "isHoliday": "",
+    "holidayName": ""
+  },
+  {
+    "week": 39,
+    "startDate": "9/24/2026",
+    "endDate": "10/1/2026",
+    "director": "Christine Fallon",
+    "isHoliday": "",
+    "holidayName": ""
+  },
+  {
     "week": 40,
-    "startDate": "2026-10-01",
-    "endDate": "2026-10-08",
-    "director": "Jessica Dryjowicz",
+    "startDate": "10/1/2026",
+    "endDate": "10/8/2026",
+    "director": "Mitchell Wolf",
     "isHoliday": "",
     "holidayName": ""
   },
   {
     "week": 41,
-    "startDate": "2026-10-08",
-    "endDate": "2026-10-15",
-    "director": "Frank Thayer",
+    "startDate": "10/8/2026",
+    "endDate": "10/15/2026",
+    "director": "Paul Ciuc",
     "isHoliday": "",
     "holidayName": ""
   },
   {
     "week": 42,
-    "startDate": "2026-10-15",
-    "endDate": "2026-10-22",
-    "director": "Michael Sperling",
-    "isHoliday": "",
-    "holidayName": ""
-  },
-  {
-    "week": 43,
-    "startDate": "2026-10-22",
-    "endDate": "2026-10-29",
+    "startDate": "10/15/2026",
+    "endDate": "10/22/2026",
     "director": "Brian Maurer",
     "isHoliday": "",
     "holidayName": ""
   },
   {
-    "week": 44,
-    "startDate": "2026-10-29",
-    "endDate": "2026-11-05",
+    "week": 43,
+    "startDate": "10/22/2026",
+    "endDate": "10/29/2026",
     "director": "Shira Rockowitz",
     "isHoliday": "",
     "holidayName": ""
   },
   {
-    "week": 45,
-    "startDate": "2026-11-05",
-    "endDate": "2026-11-12",
+    "week": 44,
+    "startDate": "10/29/2026",
+    "endDate": "11/5/2026",
     "director": "Bassem Samuel",
     "isHoliday": "",
     "holidayName": ""
   },
   {
-    "week": 46,
-    "startDate": "2026-11-12",
-    "endDate": "2026-11-19",
+    "week": 45,
+    "startDate": "11/5/2026",
+    "endDate": "11/12/2026",
     "director": "Abhishek Sardana",
     "isHoliday": "",
     "holidayName": ""
   },
   {
-    "week": 47,
-    "startDate": "2026-11-19",
-    "endDate": "2026-11-25",
+    "week": 46,
+    "startDate": "11/12/2026",
+    "endDate": "11/19/2026",
     "director": "Brian Venditelli",
     "isHoliday": "",
     "holidayName": ""
   },
   {
+    "week": 47,
+    "startDate": "11/19/2026",
+    "endDate": "11/25/2026",
+    "director": "Marie Bylund",
+    "isHoliday": "",
+    "holidayName": ""
+  },
+  {
     "week": 48,
-    "startDate": "2026-11-26",
-    "endDate": "2026-12-02",
+    "startDate": "11/26/2026",
+    "endDate": "12/2/2026",
     "director": "Mark Hourigan",
     "isHoliday": "Yes",
     "holidayName": "Thanksgiving Day"
   },
   {
     "week": 49,
-    "startDate": "2026-12-03",
-    "endDate": "2026-12-09",
-    "director": "Shawn Cheney",
+    "startDate": "12/3/2026",
+    "endDate": "12/9/2026",
+    "director": "Jessica Cipro",
     "isHoliday": "",
     "holidayName": ""
   },
   {
     "week": 50,
-    "startDate": "2026-12-10",
-    "endDate": "2026-12-16",
-    "director": "Paul Ciuc",
+    "startDate": "12/10/2026",
+    "endDate": "12/16/2026",
+    "director": "Jessica Dryjowicz",
     "isHoliday": "",
     "holidayName": ""
   },
   {
     "week": 51,
-    "startDate": "2026-12-17",
-    "endDate": "2026-12-23",
-    "director": "David Leary",
+    "startDate": "12/17/2026",
+    "endDate": "12/23/2026",
+    "director": "Michael Sperling",
     "isHoliday": "",
     "holidayName": ""
   },
   {
     "week": 52,
-    "startDate": "2026-12-24",
-    "endDate": "2026-12-30",
+    "startDate": "12/24/2026",
+    "endDate": "12/30/2026",
     "director": "Billy Guen",
     "isHoliday": "Yes",
     "holidayName": "Christmas Day"
   }
+
 ]

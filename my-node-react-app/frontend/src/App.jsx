@@ -66,7 +66,7 @@ const App = () => {
       "Shannon Duncan": colors[6], "Steve Eddington": colors[7], "Christine Fallon": colors[8],
       "Billy Guen": colors[9], "Mark Hourigan": colors[10], "David Leary": colors[11],
       "Brian Maurer": colors[12], "Shira Rockowitz": colors[13], "Bassem Samuel": colors[14],
-      "Abhishek Sardana": colors[15], "Michael Sperling": colors[16], "Patrick Jean": colors[17],
+      "Abhishek Sardana": colors[15], "Michael Sperling": colors[16], "Patrick St Jean": colors[17],
       "Frank Thayer": colors[18], "Brian Venditelli": colors[19], "Mitchell Wolf": colors[20]
     };
     
@@ -106,127 +106,164 @@ const App = () => {
     return processedDirectors;
   };
 
-  const generateRotation = (startDate, sortedDirectors, holidaysData) => {
-    const rotation = [];
-    let currentDate = new Date(startDate);
-    currentDate.setHours(8, 0, 0, 0);
+const generateRotation = (startDate, sortedDirectors, holidaysData) => {
+  const rotation = [];
+  let currentDate = new Date(startDate);
+  currentDate.setHours(8, 0, 0, 0);
 
-    const rotationSlots = [];
-    for (let i = 0; i < 52; i++) {
-      const start = new Date(currentDate);
-      let end = new Date(currentDate);
-      end.setDate(end.getDate() + 6);
-      end.setHours(23, 59, 59, 999);
+  // Step 1: Create all rotation slots with dates and holiday information
+  const rotationSlots = [];
+  for (let i = 0; i < 52; i++) {
+    const start = new Date(currentDate);
+    let end = new Date(currentDate);
+    end.setDate(end.getDate() + 6); // Default: 7-day week (Thursday to Wednesday)
+    end.setHours(23, 59, 59, 999);
 
-      const thursdayAfterEnd = new Date(end);
-      thursdayAfterEnd.setDate(thursdayAfterEnd.getDate() + 1);
-      thursdayAfterEnd.setHours(12, 0, 0, 0);
-      
-      let isThursdayHoliday = false;
-      holidaysData.forEach(holiday => {
-        const holidayDate = new Date(holiday.date + 'T12:00:00');
-        if (holidayDate.getTime() === thursdayAfterEnd.getTime()) {
-          isThursdayHoliday = true;
-        }
-      });
-
-      if (isThursdayHoliday) {
-        end.setDate(end.getDate() - 1);
+    // Check if there's a holiday falling on Thursday (end date + 1 day)
+    const thursdayAfterEnd = new Date(end);
+    thursdayAfterEnd.setDate(thursdayAfterEnd.getDate() + 1);
+    thursdayAfterEnd.setHours(12, 0, 0, 0);
+    
+    let isThursdayHoliday = false;
+    holidaysData.forEach(holiday => {
+      const holidayDate = new Date(holiday.date + 'T12:00:00');
+      if (holidayDate.getTime() === thursdayAfterEnd.getTime()) {
+        isThursdayHoliday = true;
       }
+    });
 
-      let holidayInfo = { isHoliday: false, name: '' };
-      holidaysData.forEach(holiday => {
-        const holidayDate = new Date(holiday.date + 'T12:00:00');
-        if (holidayDate >= start && holidayDate <= end) {
-          holidayInfo = { isHoliday: true, name: holiday.name };
-        }
-      });
-
-      const formatDate = (date) => date.toISOString().split('T')[0];
-      
-      rotationSlots.push({
-        week: i + 1,
-        startDate: formatDate(start),
-        endDate: formatDate(end),
-        isHoliday: holidayInfo.isHoliday,
-        holidayName: holidayInfo.name,
-        director: null
-      });
-
-      if (isThursdayHoliday) {
-        currentDate = new Date(end);
-        currentDate.setDate(currentDate.getDate() + 1);
-      } else {
-        currentDate.setDate(currentDate.getDate() + 7);
-      }
+    // If holiday is on Thursday, adjust the current week to end on Wednesday
+    if (isThursdayHoliday) {
+      end.setDate(end.getDate() - 1);
     }
 
-    const holidayDirectorQueue = [...sortedDirectors].sort((a, b) => {
-      if (a.holidayWeight !== b.holidayWeight) {
-        return a.holidayWeight - b.holidayWeight;
-      }
-      return getLastName(b.name).localeCompare(getLastName(a.name));
-    });
-
-    const assignedDirectors = new Set();
-    let holidayIndex = 0;
-
-    rotationSlots.forEach(slot => {
-      if (slot.isHoliday) {
-        const director = holidayDirectorQueue[holidayIndex % holidayDirectorQueue.length];
-        slot.director = director.name;
-        assignedDirectors.add(director.name);
-        holidayIndex++;
+    // Check for holidays within the current rotation period
+    let holidayInfo = { isHoliday: false, name: '' };
+    holidaysData.forEach(holiday => {
+      const holidayDate = new Date(holiday.date + 'T12:00:00');
+      if (holidayDate >= start && holidayDate <= end) {
+        holidayInfo = { isHoliday: true, name: holiday.name };
       }
     });
 
-    const nonHolidayDirectors = sortedDirectors.filter(director => !assignedDirectors.has(director.name));
-    const regularDirectorQueue = [...nonHolidayDirectors, ...sortedDirectors];
+    const formatDate = (date) => date.toISOString().split('T')[0];
     
-    let regularIndex = 0;
+    rotationSlots.push({
+      week: i + 1,
+      startDate: formatDate(start),
+      endDate: formatDate(end),
+      isHoliday: holidayInfo.isHoliday,
+      holidayName: holidayInfo.name,
+      director: null // To be assigned
+    });
 
-    const violates12WeekRule = (targetWeek, directorName, slots) => {
-      for (let i = 0; i < slots.length; i++) {
-        if (slots[i].director === directorName && slots[i].week !== targetWeek) {
-          const weekDiff = Math.abs(slots[i].week - targetWeek);
-          if (weekDiff <= 12) {
-            return true;
-          }
+    // Set next start date
+    if (isThursdayHoliday) {
+      currentDate = new Date(end);
+      currentDate.setDate(currentDate.getDate() + 1);
+    } else {
+      currentDate.setDate(currentDate.getDate() + 7);
+    }
+  }
+
+  console.log('Rotation Slots:', rotationSlots);
+
+  // Step 2: Create separate queues for holiday and regular assignments
+  
+  // Holiday queue: Sort by holiday weight (ascending), then by last name (Z to A)
+  const holidayQueue = [...sortedDirectors].sort((a, b) => {
+    if (a.holidayWeight !== b.holidayWeight) {
+      return a.holidayWeight - b.holidayWeight; // Lower holiday weight first
+    }
+    return getLastName(b.name).localeCompare(getLastName(a.name)); // Z to A
+  });
+
+  // Regular queue: Sort by total weight (ascending), then by last name (A to Z)
+  const regularQueue = [...sortedDirectors].sort((a, b) => {
+    if (a.weight !== b.weight) {
+      return a.weight - b.weight; // Lower weight first
+    }
+    return getLastName(a.name).localeCompare(getLastName(b.name)); // A to Z
+  });
+
+  console.log('Holiday Queue:', holidayQueue);
+  console.log('Regular Queue:', regularQueue);
+
+  let holidayIndex = 0;
+  let regularIndex = 0;
+
+  // Helper function to check if assignment violates 12-week rule
+  const violates12WeekRule = (targetWeek, directorName, slots) => {
+    for (let i = 0; i < slots.length; i++) {
+      if (slots[i].director === directorName && slots[i].week !== targetWeek) {
+        const weekDiff = Math.abs(slots[i].week - targetWeek);
+        if (weekDiff <= 12) {
+          return true;
         }
       }
-      return false;
-    };
-
-    rotationSlots.forEach(slot => {
-      if (!slot.isHoliday) {
-        let director;
-        let attempts = 0;
-        const maxAttempts = regularDirectorQueue.length * 2;
-
-        do {
-          director = regularDirectorQueue[regularIndex % regularDirectorQueue.length];
-          regularIndex++;
-          attempts++;
-
-          if (attempts >= maxAttempts) {
-            console.warn(`Could not find suitable director for week ${slot.week}, assigning ${director.name} anyway`);
-            break;
-          }
-        } while (violates12WeekRule(slot.week, director.name, rotationSlots) && attempts < maxAttempts);
-
-        slot.director = director.name;
-      }
-    });
-
-    return rotationSlots.map(slot => ({
-      week: slot.week,
-      startDate: slot.startDate,
-      endDate: slot.endDate,
-      director: slot.director,
-      isHoliday: slot.isHoliday ? 'Yes' : '',
-      holidayName: slot.holidayName
-    }));
+    }
+    return false;
   };
+
+  // Step 3: Two-phase assignment
+  
+  // Phase 1: Fill ALL holiday slots first using holiday queue
+  console.log('Phase 1: Assigning holiday weeks...');
+  rotationSlots.forEach(slot => {
+    if (slot.isHoliday) {
+      let director;
+      let attempts = 0;
+      const maxAttempts = holidayQueue.length * 2;
+
+      do {
+        director = holidayQueue[holidayIndex % holidayQueue.length];
+        holidayIndex++;
+        attempts++;
+
+        if (attempts >= maxAttempts) {
+          console.warn(`Could not find suitable director for holiday week ${slot.week}, assigning ${director.name} anyway`);
+          break;
+        }
+      } while (violates12WeekRule(slot.week, director.name, rotationSlots) && attempts < maxAttempts);
+
+      slot.director = director.name;
+      console.log(`Week ${slot.week} (${slot.holidayName}): Assigned to ${director.name}`);
+    }
+  });
+
+  // Phase 2: Fill ALL remaining regular slots using regular queue
+  console.log('Phase 2: Assigning regular weeks...');
+  rotationSlots.forEach(slot => {
+    if (!slot.isHoliday) {
+      let director;
+      let attempts = 0;
+      const maxAttempts = regularQueue.length * 2;
+
+      do {
+        director = regularQueue[regularIndex % regularQueue.length];
+        regularIndex++;
+        attempts++;
+
+        if (attempts >= maxAttempts) {
+          console.warn(`Could not find suitable director for regular week ${slot.week}, assigning ${director.name} anyway`);
+          break;
+        }
+      } while (violates12WeekRule(slot.week, director.name, rotationSlots) && attempts < maxAttempts);
+
+      slot.director = director.name;
+    }
+  });
+
+  // Step 4: Convert to final rotation format
+  return rotationSlots.map(slot => ({
+    week: slot.week,
+    startDate: slot.startDate,
+    endDate: slot.endDate,
+    director: slot.director,
+    isHoliday: slot.isHoliday ? 'Yes' : '',
+    holidayName: slot.holidayName
+  }));
+};
 
   const generateSummaryTable = (rotation2026, directorsData) => {
     const summaryMap = {};
@@ -504,6 +541,12 @@ const App = () => {
               onClick={() => console.log('show 2027')}
             >
               Show 2027
+            </button>
+            <button 
+              className="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition-colors"
+              onClick={() => console.log('show 2028')}
+            >
+              Show 2028
             </button>
             <button 
               className="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition-colors"

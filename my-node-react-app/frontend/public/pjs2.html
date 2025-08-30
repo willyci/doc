@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Director Rotation Schedule</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom scrollbar for tables */
+        .table-container {
+            overflow-x: auto;
+        }
+        .table-container::-webkit-scrollbar {
+            height: 8px;
+        }
+        .table-container::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+        .table-container::-webkit-scrollbar-thumb {
+            background: #888;
+            border-radius: 10px;
+        }
+        .table-container::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+        .sortable th {
+            cursor: pointer;
+            user-select: none;
+        }
+        .sortable th:hover {
+            background-color: #f3f4f6;
+        }
+        .sortable th.sort-up::after {
+            content: " ↑";
+            color: #3b82f6;
+            font-weight: bold;
+        }
+        .sortable th.sort-down::after {
+            content: " ↓";
+            color: #3b82f6;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 p-4 md:p-8">
+    <div class="max-w-8xl mx-auto">
+        <h1 class="text-3xl font-bold text-gray-800 mb-8 text-center">Director Rotation Management</h1>
+        
+        <div class="grid grid-cols-1 lg:grid-cols-5 gap-6 mb-8">
+            <!-- First table (60%) -->
+            <div class="lg:col-span-3 bg-white rounded-lg shadow-md overflow-hidden">
+                <div class="p-4 bg-blue-600">
+                    <h2 class="text-xl font-semibold text-white">Director Rotation Schedule 2026</h2>
+                </div>
+                <div class="table-container">
+                    <table class="min-w-full divide-y divide-gray-200 sortable">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer" data-type="number">Week</th>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer" data-type="date">Start Date</th>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer" data-type="date">End Date</th>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer" data-type="string">Director</th>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Holiday?</th>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Holiday Name</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-gray-200">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- Second and third tables (20% each) -->
+            <div class="lg:col-span-1 bg-white rounded-lg shadow-md overflow-hidden">
+                <div class="p-4 bg-green-600">
+                    <h2 class="text-xl font-semibold text-white">Director List with Weight</h2>
+                </div>
+                <div class="table-container">
+                    <table class="min-w-full divide-y divide-gray-200 sortable">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer" data-type="string">Director</th>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer" data-type="number">Weight</th>
+                            </tr>
+                        </thead>
+                        <tbody id="director-weights-body" class="bg-white divide-y divide-gray-200">
+                            <!-- This will be populated by script -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <div class="lg:col-span-1 bg-white rounded-lg shadow-md overflow-hidden">
+                <div class="p-4 bg-purple-600">
+                    <h2 class="text-xl font-semibold text-white">Director Holiday List with Weight</h2>
+                </div>
+                <div class="table-container">
+                    <table class="min-w-full divide-y divide-gray-200 sortable">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer" data-type="string">Director</th>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer" data-type="number">Holiday Weight</th>
+                            </tr>
+                        </thead>
+                        <tbody id="director-holiday-weights-body" class="bg-white divide-y divide-gray-200">
+                            <!-- This will be populated by script -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Summary Table -->
+        <div class="bg-white rounded-lg shadow-md overflow-hidden mb-6">
+            <div class="p-4 bg-indigo-600">
+                <h2 class="text-xl font-semibold text-white">2026 Assignment Summary</h2>
+            </div>
+            <div class="table-container">
+                <table class="min-w-full divide-y divide-gray-200 sortable">
+                    <thead class="bg-gray-50">
+                        <tr>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer" data-type="string">Director</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer" data-type="number">Regular Assignments</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer" data-type="number">Holiday Assignments</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer" data-type="number">Total Assignments</th>
+                        </tr>
+                    </thead>
+                    <tbody id="summary-table-body" class="bg-white divide-y divide-gray-200">
+                        <!-- This will be populated by script -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <div class="bg-white rounded-lg shadow-md p-6 text-center">
+            <p class="text-gray-600">This is a template for director rotation scheduling. The tables show the weekly rotation schedule, director weights, and holiday weights.</p>
+            <p class="text-gray-500 text-sm mt-2">Last updated: January 2026</p>
+        </div>
+    </div>
+    <script>
+        // Basic table sorting functionality without external dependencies
+        function makeTablesSortable() {
+            const tables = document.querySelectorAll('.sortable');
+            
+            tables.forEach(table => {
+                const headers = table.querySelectorAll('th');
+                headers.forEach((header, index) => {
+                    header.addEventListener('click', () => {
+                        sortTable(table, index);
+                    });
+                });
+            });
+        }
+
+        function sortTable(table, columnIndex) {
+            const tbody = table.querySelector('tbody');
+            const rows = Array.from(tbody.querySelectorAll('tr'));
+            const header = table.querySelectorAll('th')[columnIndex];
+            const isNumeric = header.dataset.type === 'number';
+            const isDate = header.dataset.type === 'date';
+            
+            // Determine sort direction
+            const currentSort = header.dataset.sort || 'asc';
+            const newSort = currentSort === 'asc' ? 'desc' : 'asc';
+            
+            // Clear all sort indicators
+            table.querySelectorAll('th').forEach(h => {
+                h.classList.remove('sort-up', 'sort-down');
+                h.dataset.sort = '';
+            });
+            
+            // Set new sort indicator
+            header.dataset.sort = newSort;
+            header.classList.add(newSort === 'asc' ? 'sort-up' : 'sort-down');
+            
+            // Sort rows
+            rows.sort((a, b) => {
+                const aVal = a.cells[columnIndex].textContent.trim();
+                const bVal = b.cells[columnIndex].textContent.trim();
+                
+                let comparison = 0;
+                
+                if (isNumeric) {
+                    const aNum = parseFloat(aVal) || 0;
+                    const bNum = parseFloat(bVal) || 0;
+                    comparison = aNum - bNum;
+                } else if (isDate) {
+                    const aDate = new Date(aVal);
+                    const bDate = new Date(bVal);
+                    comparison = aDate - bDate;
+                } else {
+                    // Check if this is a director column (contains full names)
+                    if (header.textContent.toLowerCase().includes('director')) {
+                        // Sort by last name
+                        const aLastName = getLastName(aVal);
+                        const bLastName = getLastName(bVal);
+                        comparison = aLastName.localeCompare(bLastName);
+                    } else {
+                        // Regular string comparison
+                        comparison = aVal.localeCompare(bVal);
+                    }
+                }
+                
+                return newSort === 'asc' ? comparison : -comparison;
+            });
+            
+            // Re-append sorted rows
+            rows.forEach(row => tbody.appendChild(row));
+        }
+
+        // Helper function to generate a unique color for each director
+        function getDirectorColor(directorName) {
+            const colors = [
+                '#fef3c7', // yellow-100
+                '#fde68a', // yellow-200
+                '#fed7aa', // orange-200
+                '#fecaca', // red-200
+                '#f3e8ff', // violet-100
+                '#e9d5ff', // violet-200
+                '#ddd6fe', // violet-300
+                '#c7d2fe', // indigo-200
+                '#bfdbfe', // blue-200
+                '#a7f3d0', // emerald-200
+                '#bbf7d0', // green-200
+                '#d9f99d', // lime-200
+                '#fde047', // yellow-300
+                '#fdba74', // orange-300
+                '#fb7185', // rose-300
+                '#c084fc', // purple-400
+                '#818cf8', // indigo-400
+                '#60a5fa', // blue-400
+                '#34d399', // emerald-400
+                '#84cc16', // lime-500
+                '#eab308', // yellow-500
+                '#fef9c3', // yellow-100 variant
+                '#fed7d7', // red-200 variant
+                '#fde8e8', // red-100 variant
+                '#fff2cc', // amber-100
+                '#ffe4b5', // amber-200
+                '#ffcc99', // orange-100 variant
+                '#f0e6ff', // violet-100 variant
+                '#e6d7ff', // violet-200 variant
+                '#d1c4e9', // violet-300 variant
+                '#c5cae9', // indigo-200 variant
+                '#bbdefb', // blue-200 variant
+                '#b3e5fc', // cyan-200
+                '#b2dfdb', // teal-200
+                '#c8e6c9', // green-200 variant
+                '#dcedc8', // lime-100
+                '#f0f4c3', // lime-100 variant
+                '#fff9c4', // yellow-100 variant
+                '#ffe0b2', // orange-100
+                '#ffcdd2'  // red-100
+            ];
+            
+            // Create a color map for each director to ensure uniqueness
+            const directorColorMap = {
+                "Judy Banh": colors[0],
+                "Marie Bylund": colors[1],
+                "Shawn Cheney": colors[2],
+                "Jessica Cipro": colors[3],
+                "Paul Ciuc": colors[4],
+                "Jessica Dryjowicz": colors[5],
+                "Shannon Duncan": colors[6],
+                "Steve Eddington": colors[7],
+                "Christine Fallon": colors[8],
+                "Billy Guen": colors[9],
+                "Mark Hourigan": colors[10],
+                "David Leary": colors[11],
+                "Brian Maurer": colors[12],
+                "Shira Rockowitz": colors[13],
+                "Bassem Samuel": colors[14],
+                "Abhishek Sardana": colors[15],
+                "Michael Sperling": colors[16],
+                "Patrick Jean": colors[17],
+                "Frank Thayer": colors[18],
+                "Brian Venditelli": colors[19],
+                "Mitchell Wolf": colors[20]
+            };
+            
+            // Return the assigned color for the director, or default to gray if not found
+            return directorColorMap[directorName] || '#f3f4f6';
+        }
+
+        // Helper function to extract last name
+        const getLastName = (fullName) => {
+            if (!fullName) return '';
+            const parts = fullName.trim().split(' ');
+            return parts[parts.length - 1];
+        };
+
+        /**
+         * Creates a weighted list of directors based on rotation data.
+         */
+        const createWeightedDirectorList = (directors, rotationData) => {
+            const directorInfo = {};
+
+            // Initialize director info
+            directors.forEach(director => {
+                directorInfo[director.name] = { weight: 0, holidayWeight: 0 };
+            });
+
+            // Process rotation data - using the correct structure
+            rotationData.forEach(entry => {
+                const directorName = entry.name;
+                if (directorInfo[directorName]) {
+                    // Add 2 for a holiday week, 1 for a non-holiday week
+                    directorInfo[directorName].weight += entry.isHoliday ? 2 : 1;
+                    if (entry.isHoliday) {
+                        directorInfo[directorName].holidayWeight += 1;
+                    }
+                }
+            });
+
+            // Create the processed directors array
+            const processedDirectors = directors.map(director => ({
+                ...director,
+                weight: directorInfo[director.name] ? directorInfo[director.name].weight : 0,
+                holidayWeight: directorInfo[director.name] ? directorInfo[director.name].holidayWeight : 0,
+            }));
+
+            // Sort by weight (ascending) then by last name (alphabetical)
+            processedDirectors.sort((a, b) => {
+                if (a.weight !== b.weight) {
+                    return a.weight - b.weight; // Lower weight gets higher priority
+                }
+                return getLastName(a.name).localeCompare(getLastName(b.name));
+            });
+
+            return processedDirectors;
+        };
+
+
+function generateRotation(startDate, directors) {
+    const rotation = [];
+    let currentDate = new Date(startDate);
+    currentDate.setHours(8, 0, 0, 0);
+
+    // Step 1: Create all rotation slots with dates and holiday information
+    const rotationSlots = [];
+    for (let i = 0; i < 52; i++) {
+        const start = new Date(currentDate);
+        let end = new Date(currentDate);
+        end.setDate(end.getDate() + 6); // Default: 7-day week (Thursday to Wednesday)
+        end.setHours(23, 59, 59, 999);
+
+        // Check if there's a holiday falling on Thursday (end date + 1 day)
+        const thursdayAfterEnd = new Date(end);
+        thursdayAfterEnd.setDate(thursdayAfterEnd.getDate() + 1);
+        thursdayAfterEnd.setHours(12, 0, 0, 0);
+        
+        let isThursdayHoliday = false;
+        holidays.forEach(holiday => {
+            const holidayDate = new Date(holiday.date + 'T12:00:00');
+            if (holidayDate.getTime() === thursdayAfterEnd.getTime()) {
+                isThursdayHoliday = true;
+            }
+        });
+
+        // If holiday is on Thursday, adjust the current week to end on Wednesday
+        if (isThursdayHoliday) {
+            end.setDate(end.getDate() - 1);
+        }
+
+        // Check for holidays within the current rotation period
+        let holidayInfo = { isHoliday: false, name: '' };
+        holidays.forEach(holiday => {
+            const holidayDate = new Date(holiday.date + 'T12:00:00');
+            if (holidayDate >= start && holidayDate <= end) {
+                holidayInfo = { isHoliday: true, name: holiday.name };
+            }
+        });
+
+        const formatDate = (date) => date.toISOString().split('T')[0];
+        
+        rotationSlots.push({
+            week: i + 1,
+            startDate: formatDate(start),
+            endDate: formatDate(end),
+            isHoliday: holidayInfo.isHoliday,
+            holidayName: holidayInfo.name,
+            director: null // To be assigned
+        });
+
+        // Set next start date
+        if (isThursdayHoliday) {
+            currentDate = new Date(end);
+            currentDate.setDate(currentDate.getDate() + 1);
+        } else {
+            currentDate.setDate(currentDate.getDate() + 7);
+        }
+    }
+
+    console.log('Rotation Slots:', rotationSlots);
+
+    // Step 2: Create separate queues for holiday and regular assignments
+    
+    // Holiday queue: Sort by holiday weight (ascending), then by last name (Z to A)
+    const holidayQueue = [...directors].sort((a, b) => {
+        if (a.holidayWeight !== b.holidayWeight) {
+            return a.holidayWeight - b.holidayWeight; // Lower holiday weight first
+        }
+        return getLastName(b.name).localeCompare(getLastName(a.name)); // Z to A
+    });
+
+    // Regular queue: Sort by total weight (ascending), then by last name (A to Z)
+    const regularQueue = [...directors].sort((a, b) => {
+        if (a.weight !== b.weight) {
+            return a.weight - b.weight; // Lower weight first
+        }
+        return getLastName(a.name).localeCompare(getLastName(b.name)); // A to Z
+    });
+
+    console.log('Holiday Queue:', holidayQueue);
+    console.log('Regular Queue:', regularQueue);
+
+    let holidayIndex = 0;
+    let regularIndex = 0;
+
+    // Helper function to check if assignment violates 12-week rule
+    const violates12WeekRule = (targetWeek, directorName, slots) => {
+        for (let i = 0; i < slots.length; i++) {
+            if (slots[i].director === directorName && slots[i].week !== targetWeek) {
+                const weekDiff = Math.abs(slots[i].week - targetWeek);
+                if (weekDiff <= 12) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    };
+
+    // Step 3: Two-phase assignment
+    
+    // Phase 1: Fill ALL holiday slots first using holiday queue
+    console.log('Phase 1: Assigning holiday weeks...');
+    rotationSlots.forEach(slot => {
+        if (slot.isHoliday) {
+            let director;
+            let attempts = 0;
+            const maxAttempts = holidayQueue.length * 2;
+
+            do {
+                director = holidayQueue[holidayIndex % holidayQueue.length];
+                holidayIndex++;
+                attempts++;
+
+                if (attempts >= maxAttempts) {
+                    console.warn(`Could not find suitable director for holiday week ${slot.week}, assigning ${director.name} anyway`);
+                    break;
+                }
+            } while (violates12WeekRule(slot.week, director.name, rotationSlots) && attempts < maxAttempts);
+
+            slot.director = director.name;
+            console.log(`Week ${slot.week} (${slot.holidayName}): Assigned to ${director.name}`);
+        }
+    });
+
+    // Phase 2: Fill ALL remaining regular slots using regular queue
+    console.log('Phase 2: Assigning regular weeks...');
+    rotationSlots.forEach(slot => {
+        if (!slot.isHoliday) {
+            let director;
+            let attempts = 0;
+            const maxAttempts = regularQueue.length * 2;
+
+            do {
+                director = regularQueue[regularIndex % regularQueue.length];
+                regularIndex++;
+                attempts++;
+
+                if (attempts >= maxAttempts) {
+                    console.warn(`Could not find suitable director for regular week ${slot.week}, assigning ${director.name} anyway`);
+                    break;
+                }
+            } while (violates12WeekRule(slot.week, director.name, rotationSlots) && attempts < maxAttempts);
+
+            slot.director = director.name;
+        }
+    });
+
+    // Step 4: Convert to final rotation format
+    return rotationSlots.map(slot => ({
+        week: slot.week,
+        startDate: slot.startDate,
+        endDate: slot.endDate,
+        director: slot.director,
+        isHoliday: slot.isHoliday ? 'Yes' : '',
+        holidayName: slot.holidayName
+    }));
+}
+
+
+function generateSummaryTable(rotation2026) {
+    const summaryMap = {};
+
+    // Initialize summary for all directors
+    director.forEach(dir => {
+        summaryMap[dir.name] = {
+            name: dir.name,
+            regular: 0,
+            holiday: 0,
+            total: 0
+        };
+    });
+
+    // Count assignments from rotation2026
+    rotation2026.forEach(week => {
+        if (summaryMap[week.director]) {
+            if (week.isHoliday === 'Yes') {
+                summaryMap[week.director].holiday++;
+            } else {
+                summaryMap[week.director].regular++;
+            }
+            summaryMap[week.director].total++;
+        }
+    });
+
+    return Object.values(summaryMap);
+}
+
+
+        function updateRotationTable(directors) {
+            const startDate = new Date('2026-01-01T08:00:00');
+            const rotation2026 = generateRotation(startDate, directors);
+
+            
+
+            const tbody = document.querySelector('.sortable tbody');
+            tbody.innerHTML = rotation2026.map(item => {
+                const bgColor = getDirectorColor(item.director);
+                return `
+                <tr class="${item.week % 2 === 0 ? 'bg-gray-50' : ''}" style="background-color: ${bgColor};">
+                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">${item.week}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${item.startDate}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${item.endDate}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900 font-semibold">${item.director}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${item.isHoliday}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${item.holidayName}</td>
+                </tr>
+            `;
+            }).join('');
+
+            // Generate and update summary table after rotation is complete
+    const summaryData = generateSummaryTable(rotation2026);
+    updateSummaryTable(summaryData);
+        }
+function updateSummaryTable(summaryData) {
+    // Sort by total assignments (ascending) then by last name (alphabetical)
+    const sortedSummary = [...summaryData].sort((a, b) => {
+        if (a.total !== b.total) {
+            return a.total - b.total;
+        }
+        return getLastName(a.name).localeCompare(getLastName(b.name));
+    });
+
+    const tbody = document.getElementById('summary-table-body');
+    tbody.innerHTML = sortedSummary.map((item, index) => {
+        const bgColor = getDirectorColor(item.name);
+        return `
+        <tr class="${index % 2 === 0 ? '' : 'bg-gray-50'}" style="background-color: ${bgColor};">
+            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">${item.name}</td>
+            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${item.regular}</td>
+            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${item.holiday}</td>
+            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">${item.total}</td>
+        </tr>
+    `;
+    }).join('');
+}
+
+        function updateWeightsTable(directors) {
+            const tbody = document.getElementById('director-weights-body');
+            tbody.innerHTML = directors.map((item, index) => {
+                const bgColor = getDirectorColor(item.name);
+                return `
+                <tr class="${index % 2 === 0 ? '' : 'bg-gray-50'}" style="background-color: ${bgColor};">
+                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">${item.name}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${item.weight}</td>
+                </tr>
+            `;
+            }).join('');
+        }
+
+        function updateHolidayWeightsTable(directors) {
+            // First sort by last name (Z to A - reverse alphabetical)
+            // Then sort by holiday weight (ascending - lowest first)
+            const sortedDirectors = [...directors].sort((a, b) => {
+                if (a.holidayWeight !== b.holidayWeight) {
+                    return a.holidayWeight - b.holidayWeight; // Sort by weight first (ascending)
+                }
+                return getLastName(b.name).localeCompare(getLastName(a.name)); // Then Z to A (reverse alphabetical)
+            });
+
+            const tbody = document.getElementById('director-holiday-weights-body');
+            tbody.innerHTML = sortedDirectors.map((item, index) => {
+                const bgColor = getDirectorColor(item.name);
+                return `
+                <tr class="${index % 2 === 0 ? '' : 'bg-gray-50'}" style="background-color: ${bgColor};">
+                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">${item.name}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${item.holidayWeight}</td>
+                </tr>
+            `;
+            }).join('');
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // Calculate weights and sort directors
+            const weightedDirectors = createWeightedDirectorList(director, rotation2025);
+
+            // Generate and populate the rotation table
+            updateRotationTable(weightedDirectors);
+
+            // Populate the weights table
+            updateWeightsTable(weightedDirectors);
+
+            // Populate the holiday weights table
+            updateHolidayWeightsTable(weightedDirectors);
+
+            // Initialize custom sortable tables
+            makeTablesSortable();
+        });
+
+        var director = [
+            { "index": 1,   "name": "Judy Banh"				,"weight": 0,  "note":""},
+            { "index": 2,   "name": "Marie Bylund"			,"weight": 0,  "note":""},
+            { "index": 3,   "name": "Shawn Cheney"			,"weight": 0,  "note":""},
+            { "index": 4,   "name": "Jessica Cipro"			,"weight": 0,  "note":""},
+            { "index": 5,   "name": "Paul Ciuc"				,"weight": 0,  "note":""},
+            { "index": 6,   "name": "Jessica Dryjowicz"		,"weight": 0,  "note":""},
+            { "index": 7,   "name": "Shannon Duncan"		,"weight": 0,  "note":""},
+            { "index": 8,   "name": "Steve Eddington"		,"weight": 0,  "note":""},
+            { "index": 9,   "name": "Christine Fallon"		,"weight": 0,  "note":""},
+            { "index": 10 , "name": "Billy Guen"			,"weight": 0,  "note":""},
+            { "index": 11 , "name": "Mark Hourigan"			,"weight": 0,  "note":""},
+            { "index": 12 , "name": "David Leary"			,"weight": 0,  "note":""},
+            { "index": 13 , "name": "Brian Maurer"			,"weight": 0,  "note":""},
+            { "index": 14 , "name": "Shira Rockowitz"		,"weight": 0,  "note":""},
+            { "index": 15 , "name": "Bassem Samuel"			,"weight": 0,  "note":""},
+            { "index": 16 , "name": "Abhishek Sardana"		,"weight": 0,  "note":""},
+            { "index": 17 , "name": "Michael Sperling"		,"weight": 0,  "note":""},
+            { "index": 18 , "name": "Patrick Jean"			,"weight": 0,  "note":""},
+            { "index": 19 , "name": "Frank Thayer"			,"weight": 0,  "note":""},
+            { "index": 20 , "name": "Brian Venditelli"		,"weight": 0,  "note":""},
+            { "index": 21 , "name": "Mitchell Wolf"			,"weight": 0,  "note":""} ];
+
+        var holidays = [
+            { "index": 1, "name": "New Year's Day", "date": "2026-01-01" },
+            { "index": 2, "name": "Martin Luther King Jr. Day", "date": "2026-01-19" },
+            { "index": 3, "name": "President's Day", "date": "2026-02-16" },
+            { "index": 4, "name": "Patriot's Day", "date": "2026-04-20" },
+            { "index": 5, "name": "Memorial Day", "date": "2026-05-25" },
+            { "index": 6, "name": "Juneteenth", "date": "2026-06-19" },
+            { "index": 7, "name": "Independence Day", "date": "2026-07-04" },
+            { "index": 8, "name": "Labor Day", "date": "2026-09-07" },
+            { "index": 9, "name": "Thanksgiving Day", "date": "2026-11-26" },
+            { "index": 10, "name": "Christmas Day", "date": "2026-12-25" },
+            { "index": 11, "name": "New Year's Day", "date": "2027-01-01" },
+            { "index": 12, "name": "Martin Luther King Jr. Day", "date": "2027-01-18" },
+            { "index": 13, "name": "President's Day", "date": "2027-02-15" },
+            { "index": 14, "name": "Patriot's Day", "date": "2027-04-19" },
+            { "index": 15, "name": "Memorial Day", "date": "2027-05-31" },
+            { "index": 16, "name": "Juneteenth", "date": "2027-06-19" },
+            { "index": 17, "name": "Independence Day", "date": "2027-07-04" },
+            { "index": 18, "name": "Labor Day", "date": "2027-09-06" },
+            { "index": 19, "name": "Thanksgiving Day", "date": "2027-11-25" },
+            { "index": 20, "name": "Christmas Day", "date": "2027-12-25" },
+            { "index": 21, "name": "New Year's Day", "date": "2028-01-01" },
+            { "index": 22, "name": "Martin Luther King Jr. Day", "date": "2028-01-17" },
+            { "index": 23, "name": "President's Day", "date": "2028-02-21" },
+            { "index": 24, "name": "Patriot's Day", "date": "2028-04-17" },
+            { "index": 25, "name": "Memorial Day", "date": "2028-05-29" },
+            { "index": 26, "name": "Juneteenth", "date": "2028-06-19" },
+            { "index": 27, "name": "Independence Day", "date": "2028-07-04" },
+            { "index": 28, "name": "Labor Day", "date": "2028-09-04" },
+            { "index": 29, "name": "Thanksgiving Day", "date": "2028-11-23" },
+            { "index": 30, "name": "Christmas Day", "date": "2028-12-25" },
+            { "index": 31, "name": "New Year's Day", "date": "2029-01-01" },
+            { "index": 32, "name": "Martin Luther King Jr. Day", "date": "2029-01-15" },
+            { "index": 33, "name": "President's Day", "date": "2029-02-19" },
+            { "index": 34, "name": "Patriot's Day", "date": "2029-04-16" },
+            { "index": 35, "name": "Memorial Day", "date": "2029-05-28" },
+            { "index": 36, "name": "Juneteenth", "date": "2029-06-19" },
+            { "index": 37, "name": "Independence Day", "date": "2029-07-04" },
+            { "index": 38, "name": "Labor Day", "date": "2029-09-03" },
+            { "index": 39, "name": "Thanksgiving Day", "date": "2029-11-22" },
+            { "index": 40, "name": "Christmas Day", "date": "2029-12-25" },
+            { "index": 41, "name": "New Year's Day", "date": "2030-01-01" },
+            { "index": 42, "name": "Martin Luther King Jr. Day", "date": "2030-01-21" },
+            { "index": 43, "name": "President's Day", "date": "2030-02-18" },
+            { "index": 44, "name": "Patriot's Day", "date": "2030-04-15" },
+            { "index": 45, "name": "Memorial Day", "date": "2030-05-27" },
+            { "index": 46, "name": "Juneteenth", "date": "2030-06-19" },
+            { "index": 47, "name": "Independence Day", "date": "2030-07-04" },
+            { "index": 48, "name": "Labor Day", "date": "2030-09-02" },
+            { "index": 49, "name": "Thanksgiving Day", "date": "2030-11-28" },
+            { "index": 50, "name": "Christmas Day", "date": "2030-12-25" }
+        ];
+
+        var rotation2025 = [
+            {"index": 1   , "name": "Judy Banh", "isHoliday": false },		
+            {"index": 2   , "name": "Marie Bylund", "isHoliday": false },		
+            {"index": 3   , "name": "Jessica Cipro", "isHoliday": false },		
+            {"index": 4   , "name": "Jessica Dryjowicz", "isHoliday": false },		
+            {"index": 5   , "name": "Shannon Duncan", "isHoliday": false },		
+            {"index": 6   , "name": "Billy Guen", "isHoliday": false },		
+            {"index": 7   , "name": "Michael Sperling", "isHoliday": false },		
+            {"index": 8   , "name": "Frank Thayer", "isHoliday": false },		
+            {"index": 9   , "name": "Patrick Jean", "isHoliday": true },		
+            {"index": 10  , "name": "Steve Eddington", "isHoliday": true },		
+            {"index": 11  , "name": "Shannon Duncan", "isHoliday": true },		
+            {"index": 12  , "name": "Shawn Cheney", "isHoliday": true },		
+            {"index": 13  , "name": "Judy Banh", "isHoliday": true },		
+            {"index": 14  , "name": "Mitchell Wolf", "isHoliday": true },		
+            {"index": 15  , "name": "Christine Fallon", "isHoliday": true },		
+            {"index": 16  , "name": "Mitchell Wolf", "isHoliday": true },		
+            {"index": 17  , "name": "Christine Fallon", "isHoliday": true } ];
+            var rotation2026 = [
+  
+  {
+    "week": 1,
+    "startDate": "1/1/2026",
+    "endDate": "1/8/2026",
+    "director": "Brian Venditelli",
+    "isHoliday": "Yes",
+    "holidayName": "New Year's Day"
+  },
+  {
+    "week": 2,
+    "startDate": "1/8/2026",
+    "endDate": "1/15/2026",
+    "director": "Paul Ciuc",
+    "isHoliday": "",
+    "holidayName": ""
+  },
+  {
+    "week": 3,
+    "startDate": "1/15/2026",
+    "endDate": "1/22/2026",
+    "director": "Frank Thayer",
+    "isHoliday": "Yes",
+    "holidayName": "Martin Luther King Jr. Day"
+  },
+  {
+    "week": 4,
+    "startDate": "1/22/2026",
+    "endDate": "1/29/2026",
+    "director": "Mark Hourigan",
+    "isHoliday": "",
+    "holidayName": ""
+  },
+  {
+    "week": 5,
+    "startDate": "1/29/2026",
+    "endDate": "2/5/2026",
+    "director": "David Leary",
+    "isHoliday": "",
+    "holidayName": ""
+  },
+  {
+    "week": 6,
+    "startDate": "2/5/2026",
+    "endDate": "2/12/2026",
+    "director": "Brian Maurer",
+    "isHoliday": "",
+    "holidayName": ""
+  },
+  {
+    "week": 7,
+    "startDate": "2/12/2026",
+    "endDate": "2/19/2026",
+    "director": "Michael Sperling",
+    "isHoliday": "Yes",
+    "holidayName": "President's Day"
+  },
+  {
+    "week": 8,
+    "startDate": "2/19/2026",
+    "endDate": "2/26/2026",
+    "director": "Shira Rockowitz",
+    "isHoliday": "",
+    "holidayName": ""
+  },
+  {
+    "week": 9,
+    "startDate": "2/26/2026",
+    "endDate": "3/5/2026",
+    "director": "Marie Bylund",
+    "isHoliday": "",
+    "holidayName": ""
+  },
+  {
+    "week": 10,
+    "startDate": "3/5/2026",
+    "endDate": "3/12/2026",
+    "director": "Jessica Cipro",
+    "isHoliday": "",
+    "holidayName": ""
+  },
+  {
+    "week": 11,
+    "startDate": "3/12/2026",
+    "endDate": "3/19/2026",
+    "director": "Jessica Dryjowicz",
+    "isHoliday": "",
+    "holidayName": ""
+  },
+  {
+    "week": 12,
+    "startDate": "3/19/2026",
+    "endDate": "3/26/2026",
+    "director": "Billy Guen",
+    "isHoliday": "",
+    "holidayName": ""
+  },
+  {
+    "week": 13,
+    "startDate": "3/26/2026",
+    "endDate": "4/2/2026",
+    "director": "Shawn Cheney",
+    "isHoliday": "",
+    "holidayName": ""
+  },
+  {
+    "week": 14,
+    "startDate": "4/2/2026",
+    "endDate": "4/9/2026",
+    "director": "Steve Eddington",
+    "isHoliday": "",
+    "holidayName": ""
+  },
+  {
+    "week": 15,
+    "startDate": "4/9/2026",
+    "endDate": "4/16/2026",
+    "director": "Patrick Jean",
+    "isHoliday": "",
+    "holidayName": ""
+  },
+  {
+    "week": 16,
+    "startDate": "4/16/2026",
+    "endDate": "4/23/2026",
+    "director": "Abhishek Sardana",
+    "isHoliday": "Yes",
+    "holidayName": "Patriot's Day"
+  },
+  {
+    "week": 17,
+    "startDate": "4/23/2026",
+    "endDate": "4/30/2026",
+    "director": "Judy Banh",
+    "isHoliday": "",
+    "holidayName": ""
+  },
+  {
+    "week": 18,
+    "startDate": "4/30/2026",
+    "endDate": "5/7/2026",
+    "director": "Shannon Duncan",
+    "isHoliday": "",
+    "holidayName": ""
+  },
+  {
+    "week": 19,
+    "startDate": "5/7/2026",
+    "endDate": "5/14/2026",
+    "director": "Christine Fallon",
+    "isHoliday": "",
+    "holidayName": ""
+  },
+  {
+    "week": 20,
+    "startDate": "5/14/2026",
+    "endDate": "5/21/2026",
+    "director": "Mitchell Wolf",
+    "isHoliday": "",
+    "holidayName": ""
+  },
+  {
+    "week": 21,
+    "startDate": "5/21/2026",
+    "endDate": "5/28/2026",
+    "director": "Bassem Samuel",
+    "isHoliday": "Yes",
+    "holidayName": "Memorial Day"
+  },
+  {
+    "week": 22,
+    "startDate": "5/28/2026",
+    "endDate": "6/4/2026",
+    "director": "Paul Ciuc",
+    "isHoliday": "",
+    "holidayName": ""
+  },
+  {
+    "week": 23,
+    "startDate": "6/4/2026",
+    "endDate": "6/11/2026",
+    "director": "Mark Hourigan",
+    "isHoliday": "",
+    "holidayName": ""
+  },
+  {
+    "week": 24,
+    "startDate": "6/11/2026",
+    "endDate": "6/18/2026",
+    "director": "Brian Venditelli",
+    "isHoliday": "",
+    "holidayName": ""
+  },
+  {
+    "week": 25,
+    "startDate": "6/18/2026",
+    "endDate": "6/25/2026",
+    "director": "Shira Rockowitz",
+    "isHoliday": "Yes",
+    "holidayName": "Juneteenth"
+  },
+  {
+    "week": 26,
+    "startDate": "6/25/2026",
+    "endDate": "7/2/2026",
+    "director": "Marie Bylund",
+    "isHoliday": "",
+    "holidayName": ""
+  },
+  {
+    "week": 27,
+    "startDate": "7/2/2026",
+    "endDate": "7/9/2026",
+    "director": "Brian Maurer",
+    "isHoliday": "Yes",
+    "holidayName": "Independence Day"
+  },
+  {
+    "week": 28,
+    "startDate": "7/9/2026",
+    "endDate": "7/16/2026",
+    "director": "Jessica Cipro",
+    "isHoliday": "",
+    "holidayName": ""
+  },
+  {
+    "week": 29,
+    "startDate": "7/16/2026",
+    "endDate": "7/23/2026",
+    "director": "Jessica Dryjowicz",
+    "isHoliday": "",
+    "holidayName": ""
+  },
+  {
+    "week": 30,
+    "startDate": "7/23/2026",
+    "endDate": "7/30/2026",
+    "director": "Billy Guen",
+    "isHoliday": "",
+    "holidayName": ""
+  },
+  {
+    "week": 31,
+    "startDate": "7/30/2026",
+    "endDate": "8/6/2026",
+    "director": "Michael Sperling",
+    "isHoliday": "",
+    "holidayName": ""
+  },
+  {
+    "week": 32,
+    "startDate": "8/6/2026",
+    "endDate": "8/13/2026",
+    "director": "Frank Thayer",
+    "isHoliday": "",
+    "holidayName": ""
+  },
+  {
+    "week": 33,
+    "startDate": "8/13/2026",
+    "endDate": "8/20/2026",
+    "director": "Shawn Cheney",
+    "isHoliday": "",
+    "holidayName": ""
+  },
+  {
+    "week": 34,
+    "startDate": "8/20/2026",
+    "endDate": "8/27/2026",
+    "director": "Steve Eddington",
+    "isHoliday": "",
+    "holidayName": ""
+  },
+  {
+    "week": 35,
+    "startDate": "8/27/2026",
+    "endDate": "9/3/2026",
+    "director": "Patrick Jean",
+    "isHoliday": "",
+    "holidayName": ""
+  },
+  {
+    "week": 36,
+    "startDate": "9/3/2026",
+    "endDate": "9/10/2026",
+    "director": "David Leary",
+    "isHoliday": "Yes",
+    "holidayName": "Labor Day"
+  },
+  {
+    "week": 37,
+    "startDate": "9/10/2026",
+    "endDate": "9/17/2026",
+    "director": "Judy Banh",
+    "isHoliday": "",
+    "holidayName": ""
+  },
+  {
+    "week": 38,
+    "startDate": "9/17/2026",
+    "endDate": "9/24/2026",
+    "director": "Shannon Duncan",
+    "isHoliday": "",
+    "holidayName": ""
+  },
+  {
+    "week": 39,
+    "startDate": "9/24/2026",
+    "endDate": "10/1/2026",
+    "director": "Christine Fallon",
+    "isHoliday": "",
+    "holidayName": ""
+  },
+  {
+    "week": 40,
+    "startDate": "10/1/2026",
+    "endDate": "10/8/2026",
+    "director": "Mitchell Wolf",
+    "isHoliday": "",
+    "holidayName": ""
+  },
+  {
+    "week": 41,
+    "startDate": "10/8/2026",
+    "endDate": "10/15/2026",
+    "director": "Paul Ciuc",
+    "isHoliday": "",
+    "holidayName": ""
+  },
+  {
+    "week": 42,
+    "startDate": "10/15/2026",
+    "endDate": "10/22/2026",
+    "director": "Brian Maurer",
+    "isHoliday": "",
+    "holidayName": ""
+  },
+  {
+    "week": 43,
+    "startDate": "10/22/2026",
+    "endDate": "10/29/2026",
+    "director": "Shira Rockowitz",
+    "isHoliday": "",
+    "holidayName": ""
+  },
+  {
+    "week": 44,
+    "startDate": "10/29/2026",
+    "endDate": "11/5/2026",
+    "director": "Bassem Samuel",
+    "isHoliday": "",
+    "holidayName": ""
+  },
+  {
+    "week": 45,
+    "startDate": "11/5/2026",
+    "endDate": "11/12/2026",
+    "director": "Abhishek Sardana",
+    "isHoliday": "",
+    "holidayName": ""
+  },
+  {
+    "week": 46,
+    "startDate": "11/12/2026",
+    "endDate": "11/19/2026",
+    "director": "Brian Venditelli",
+    "isHoliday": "",
+    "holidayName": ""
+  },
+  {
+    "week": 47,
+    "startDate": "11/19/2026",
+    "endDate": "11/25/2026",
+    "director": "Marie Bylund",
+    "isHoliday": "",
+    "holidayName": ""
+  },
+  {
+    "week": 48,
+    "startDate": "11/26/2026",
+    "endDate": "12/2/2026",
+    "director": "Mark Hourigan",
+    "isHoliday": "Yes",
+    "holidayName": "Thanksgiving Day"
+  },
+  {
+    "week": 49,
+    "startDate": "12/3/2026",
+    "endDate": "12/9/2026",
+    "director": "Jessica Cipro",
+    "isHoliday": "",
+    "holidayName": ""
+  },
+  {
+    "week": 50,
+    "startDate": "12/10/2026",
+    "endDate": "12/16/2026",
+    "director": "Jessica Dryjowicz",
+    "isHoliday": "",
+    "holidayName": ""
+  },
+  {
+    "week": 51,
+    "startDate": "12/17/2026",
+    "endDate": "12/23/2026",
+    "director": "Michael Sperling",
+    "isHoliday": "",
+    "holidayName": ""
+  },
+  {
+    "week": 52,
+    "startDate": "12/24/2026",
+    "endDate": "12/30/2026",
+    "director": "Billy Guen",
+    "isHoliday": "Yes",
+    "holidayName": "Christmas Day"
+  }
+
+]
+        </script>
+</body>
+</html>
